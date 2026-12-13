@@ -1,0 +1,2890 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FiTriki | في طريقي — Covoiturage en Algérie (69 Wilayas)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans + Cairo pour l'Arabe -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Cairo', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        dz: {
+                            green: '#006233',
+                            greenLight: '#e6f2ec',
+                            greenHover: '#004d28',
+                            red: '#D21034',
+                            redLight: '#fce8ec',
+                            sand: '#f8faf9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f8faf9;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+        [dir="rtl"] body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+        }
+        /* PROTECTION STRICTE DES CHIFFRES EN MODE ARABE (0-9 TOUJOURS LISIBLES DE GAUCHE À DROITE) */
+        .ltr-num {
+            direction: ltr !important;
+            unicode-bidi: isolate !important;
+            display: inline-block;
+            font-variant-numeric: tabular-nums;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .ride-card {
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+        }
+        .ride-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px rgba(0, 98, 51, 0.12);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-dz-green selection:text-white">
+
+    <!-- ========================================================= -->
+    <!-- BARRE DE NAVIGATION PRINCIPALE                            -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20 gap-2">
+                <!-- Logo officiel FiTriki / في طريقي -->
+                <a href="#" onclick="switchTab('welcome'); return false;" class="flex items-center gap-2.5 group shrink-0">
+                    <div class="w-12 h-11 sm:w-14 sm:h-12 flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <svg viewBox="0 0 120 100" class="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo FiTriki">
+                            <path d="M55 44C44 26 22 14 10 22C2 28 8 49 26 56C38 61 49 55 55 48" fill="#1E78B4"/>
+                            <path d="M52 46C40 31 24 22 14 27" stroke="#FFFFFF" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round"/>
+                            <path d="M22 33C17 36 19 45 28 49C36 52 43 49 46 45C38 44 29 39 22 33Z" fill="#F39200"/>
+                            <path d="M55 50C42 54 22 62 18 76C15 86 27 93 38 87C48 81 53 66 56 54" fill="#00965E"/>
+                            <path d="M26 67C22 72 24 79 31 78C36 77 41 70 43 63C37 64 31 65 26 67Z" fill="#F39200"/>
+                            <path d="M65 44C76 26 98 14 110 22C118 28 112 49 94 56C82 61 71 55 65 48" fill="#00965E"/>
+                            <path d="M68 46C80 31 96 22 106 27" stroke="#FFFFFF" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round"/>
+                            <path d="M98 33C103 36 101 45 92 49C84 52 77 49 74 45C82 44 91 39 98 33Z" fill="#FBB03B"/>
+                            <path d="M65 50C78 54 98 62 102 76C105 86 93 93 82 87C72 81 67 66 64 54" fill="#1E78B4"/>
+                            <path d="M94 67C98 72 96 79 89 78C84 77 79 70 77 63C83 64 89 65 94 67Z" fill="#FBB03B"/>
+                            <path d="M57 36C54 27 48 22 43 22" stroke="#F39200" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M63 36C66 27 72 22 77 22" stroke="#FBB03B" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M60 35C56 35 54 42 54 55C54 70 48 82 42 90L53 92C58 83 61 71 62 56C63 42 63 35 60 35Z" fill="#007A4D"/>
+                            <path d="M58 44C57 60 54 74 48 87" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="3.5 3.5" stroke-linecap="round"/>
+                            <path d="M107 8C101.5 8 97 12.5 97 18C97 25.5 107 35 107 35C107 35 117 25.5 117 18C117 12.5 112.5 8 107 8Z" fill="#F39200" stroke="#FFFFFF" stroke-width="2"/>
+                            <circle cx="107" cy="18" r="3.5" fill="#FFFFFF"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-[#0A4D68]">
+                            Fi<span class="text-dz-green">Triki</span>
+                        </span>
+                        <span class="text-[11px] sm:text-xs font-extrabold text-[#0A4D68] mt-0.5" dir="rtl">في طريقي</span>
+                    </div>
+                </a>
+
+                <!-- Navigation centrale Desktop -->
+                <nav class="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/60">
+                    <button id="nav-welcome" onclick="switchTab('welcome')" class="px-3.5 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all bg-white text-dz-green shadow-sm">
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="home" class="w-4 h-4"></i>
+                            <span data-i18n="navHome">Accueil</span>
+                        </span>
+                    </button>
+                    <button id="nav-search" onclick="switchTab('search')" class="px-3.5 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                            <span data-i18n="navSearch">Rechercher (69 Wilayas)</span>
+                        </span>
+                    </button>
+                    <button id="nav-bookings" onclick="switchTab('bookings')" class="px-3.5 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="ticket" class="w-4 h-4"></i>
+                            <span data-i18n="navBookings">Mes Réservations</span>
+                            <span id="bookings-badge" class="hidden ltr-num px-1.5 py-0.5 text-xs font-bold rounded-full bg-dz-green text-white">0</span>
+                        </span>
+                    </button>
+                    <button id="nav-driver-space" onclick="switchTab('driver-space')" class="hidden px-3.5 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="wallet" class="w-4 h-4 text-amber-600"></i>
+                            <span data-i18n="navDriverSpace">Espace Conducteur</span>
+                        </span>
+                    </button>
+                    <button id="nav-admin" onclick="openAdminGate()" class="px-3.5 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="shield-alert" class="w-4 h-4 text-indigo-600"></i>
+                            <span data-i18n="navAdmin">Contrôle Admin</span>
+                            <span id="admin-pending-badge" class="ltr-num px-1.5 py-0.5 text-xs font-bold rounded-full bg-indigo-600 text-white">2</span>
+                        </span>
+                    </button>
+                    <button id="nav-terms" onclick="openTermsModal()" class="px-3.5 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="scale" class="w-4 h-4"></i>
+                            <span data-i18n="navTerms">CGU & Clause</span>
+                        </span>
+                    </button>
+                </nav>
+
+                <!-- Actions droite -->
+                <div class="flex items-center gap-1.5 sm:gap-2.5">
+                    <!-- Bouton SOS Alerte (Visible uniquement dans le compte inscrit) -->
+                    <button onclick="openSosModal()" id="header-sos-btn" class="hidden inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-dz-red hover:bg-red-700 text-white text-xs sm:text-sm font-extrabold shadow-sm shadow-dz-red/30 transition-all active:scale-95 animate-pulse">
+                        <i data-lucide="siren" class="w-4 h-4"></i>
+                        <span data-i18n="sosBtnShort">SOS Alerte</span>
+                    </button>
+
+                    <!-- Bouton GPS Direct (Visible uniquement dans le compte inscrit) -->
+                    <button onclick="openLiveGpsModal()" id="header-gps-btn" class="hidden inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95">
+                        <i data-lucide="locate-fixed" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline" data-i18n="liveGpsBtnShort">GPS Direct</span>
+                    </button>
+
+                    <!-- Badge Mode Invité -->
+                    <div id="guest-pill" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">
+                        <i data-lucide="eye" class="w-3.5 h-3.5 text-amber-600"></i>
+                        <span data-i18n="guestBadge">Invité</span>
+                    </div>
+
+                    <!-- Bouton Bascule Langue FR / العربية -->
+                    <button onclick="toggleLanguage()" id="lang-toggle-btn" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold transition-all active:scale-95">
+                        <i data-lucide="languages" class="w-4 h-4 text-dz-green"></i>
+                        <span id="lang-toggle-label">العربية</span>
+                    </button>
+
+                    <!-- Bouton Contact WhatsApp Service Client -->
+                    <a id="header-whatsapp-link" href="https://wa.me/213553912147?text=Bonjour%20Butterfly%20Express%20Alg%C3%A9rie%20(FiTriki)%2C%20j%27ai%20besoin%20d%27assistance." target="_blank" rel="noopener" title="Contacter le service client sur WhatsApp : 0553 91 21 47" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95">
+                        <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current shrink-0" aria-hidden="true">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                        </svg>
+                        <span class="hidden md:inline" data-i18n="whatsappBtnShort">WhatsApp</span>
+                    </a>
+
+                    <!-- État Déconnecté : Bouton Inscription / Connexion -->
+                    <button id="btn-open-auth" onclick="openAuthModal('register')" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl border-2 border-dz-green text-dz-green hover:bg-dz-greenLight text-xs sm:text-sm font-bold transition-all active:scale-95">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                        <span data-i18n="authNavBtn">S'inscrire</span>
+                    </button>
+
+                    <!-- État Connecté : Badge Profil Utilisateur -->
+                    <div id="user-profile-pill" class="hidden relative">
+                        <button onclick="toggleUserDropdown()" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition-all">
+                            <span id="user-avatar-initials" class="w-8 h-8 rounded-lg bg-dz-green text-white font-bold text-xs flex items-center justify-center">DZ</span>
+                            <div class="hidden md:block text-start">
+                                <p id="user-display-name" class="text-xs font-bold text-slate-900 leading-tight">Utilisateur</p>
+                                <span id="user-role-badge" class="inline-block text-[10px] font-bold px-1.5 py-0.2 rounded bg-dz-greenLight text-dz-green">Voyageur</span>
+                            </div>
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-500"></i>
+                        </button>
+
+                        <!-- Menu déroulant profil -->
+                        <div id="user-dropdown" class="hidden absolute end-0 mt-2 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 py-2 z-50">
+                            <div class="px-4 py-2.5 border-b border-slate-100">
+                                <p id="dropdown-user-name" class="text-sm font-bold text-slate-900">Utilisateur</p>
+                                <p id="dropdown-user-wilaya" class="text-xs text-slate-500 mt-0.5">16 - Alger</p>
+                            </div>
+                            <button onclick="openLiveGpsModal(); toggleUserDropdown();" class="w-full text-start px-4 py-2.5 text-xs font-bold text-sky-700 hover:bg-sky-50 flex items-center gap-2">
+                                <i data-lucide="locate-fixed" class="w-4 h-4"></i>
+                                <span data-i18n="liveGpsBtnShort">GPS Direct (2 parties)</span>
+                            </button>
+                            <button onclick="openSosModal(); toggleUserDropdown();" class="w-full text-start px-4 py-2.5 text-xs font-extrabold text-dz-red hover:bg-red-50 flex items-center gap-2">
+                                <i data-lucide="siren" class="w-4 h-4"></i>
+                                <span data-i18n="sosBtnShort">SOS Alerte</span>
+                            </button>
+                            <button id="dropdown-driver-wallet-btn" onclick="switchTab('driver-space'); toggleUserDropdown();" class="hidden w-full text-start px-4 py-2.5 text-xs font-bold text-amber-800 hover:bg-amber-50 flex items-center gap-2">
+                                <i data-lucide="wallet" class="w-4 h-4 text-amber-600"></i>
+                                <span data-i18n="navDriverSpace">Espace Conducteur</span>
+                            </button>
+                            <button onclick="switchUserRole()" class="w-full text-start px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+                                <i data-lucide="repeat" class="w-4 h-4 text-dz-green"></i>
+                                <span data-i18n="switchRoleBtn">Changer de rôle (Voyageur / Conducteur)</span>
+                            </button>
+                            <button onclick="logoutUser()" class="w-full text-start px-4 py-2.5 text-xs font-semibold text-dz-red hover:bg-red-50 flex items-center gap-2 border-t border-slate-100 mt-1">
+                                <i data-lucide="log-out" class="w-4 h-4"></i>
+                                <span data-i18n="logoutBtn">Déconnexion</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bouton Publier un trajet -->
+                    <button onclick="handlePublishClick()" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-xl bg-dz-green hover:bg-dz-greenHover text-white text-xs sm:text-sm font-semibold shadow-sm shadow-dz-green/20 transition-all active:scale-95">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline" data-i18n="publishBtn">Publier un trajet</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Mobile -->
+            <div class="flex lg:hidden border-t border-slate-100 py-1.5 gap-1 overflow-x-auto">
+                <button id="mobile-nav-welcome" onclick="switchTab('welcome')" class="flex-1 py-2 px-2 rounded-lg text-xs font-bold text-center bg-dz-greenLight text-dz-green whitespace-nowrap" data-i18n="navHome">
+                    Accueil
+                </button>
+                <button id="mobile-nav-search" onclick="switchTab('search')" class="flex-1 py-2 px-2 rounded-lg text-xs font-semibold text-center text-slate-600 whitespace-nowrap" data-i18n="navSearchShort">
+                    Trajets (69)
+                </button>
+                <button id="mobile-nav-bookings" onclick="switchTab('bookings')" class="flex-1 py-2 px-2 rounded-lg text-xs font-semibold text-center text-slate-600 whitespace-nowrap">
+                    <span data-i18n="navBookingsShort">Réservations</span> <span id="mobile-bookings-badge" class="hidden ltr-num ms-1 px-1.5 py-0.2 bg-dz-green text-white rounded-full text-[10px]">0</span>
+                </button>
+                <button id="mobile-nav-admin" onclick="openAdminGate()" class="flex-1 py-2 px-2 rounded-lg text-xs font-semibold text-center text-indigo-700 whitespace-nowrap">
+                    <span data-i18n="navAdminShort">Admin</span> <span id="mobile-admin-badge" class="ltr-num ms-1 px-1.5 py-0.2 bg-indigo-600 text-white rounded-full text-[10px]">2</span>
+                </button>
+                <button onclick="openTermsModal()" class="flex-1 py-2 px-2 rounded-lg text-xs font-semibold text-center text-slate-600 whitespace-nowrap" data-i18n="navTermsShort">
+                    CGU
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- CONTENU PRINCIPAL (ONGLETS DYNAMIQUES)                    -->
+    <!-- ========================================================= -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+        <!-- ===================================================== -->
+        <!-- ONGLET 1 : ACCUEIL / PRÉSENTATION & INSCRIPTION       -->
+        <!-- ===================================================== -->
+        <section id="tab-welcome" class="space-y-8">
+            <!-- Bannière Hero -->
+            <div class="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-10 shadow-sm relative overflow-hidden">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+                    <div class="space-y-4 max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-dz-greenLight text-dz-green text-xs font-extrabold">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="heroBadge">Réseau National • 69 Wilayas d'Algérie</span>
+                        </div>
+                        <div>
+                            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight leading-tight">
+                                <span data-i18n="heroTitle">Bienvenue sur FiTriki</span>
+                                <span class="block text-base sm:text-xl font-bold text-[#0A4D68] mt-1">Butterfly Express Algérie</span>
+                            </h1>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="heroDesc">
+                            La première plateforme algérienne de covoiturage inter-wilayas reliant les <strong class="ltr-num text-slate-900">69</strong> wilayas du pays en toute sécurité. Choisissez votre profil (Voyageur ou Conducteur), partagez votre position GPS en direct et voyagez sereinement.
+                        </p>
+
+                        <!-- Boutons d'action principaux -->
+                        <div class="pt-2 flex flex-wrap items-center gap-3">
+                            <button onclick="openAuthModal('register', 'passenger')" class="px-5 py-3.5 rounded-2xl bg-dz-green hover:bg-dz-greenHover text-white text-sm font-extrabold shadow-lg shadow-dz-green/20 transition-all flex items-center gap-2">
+                                <i data-lucide="user-check" class="w-4 h-4"></i>
+                                <span data-i18n="heroCtaRegister">Créer un compte (Voyageur / Conducteur)</span>
+                            </button>
+                            <button onclick="enterAsGuest()" class="px-5 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold border border-slate-200 transition-all flex items-center gap-2">
+                                <i data-lucide="eye" class="w-4 h-4 text-amber-600"></i>
+                                <span data-i18n="heroCtaGuest">Entrer comme invité</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Visuel Logo Géant -->
+                    <div class="w-full max-w-xs bg-slate-50 rounded-3xl border border-slate-200/80 p-6 text-center space-y-3">
+                        <svg viewBox="0 0 120 100" class="w-32 h-28 mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M55 44C44 26 22 14 10 22C2 28 8 49 26 56C38 61 49 55 55 48" fill="#1E78B4"/>
+                            <path d="M52 46C40 31 24 22 14 27" stroke="#FFFFFF" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round"/>
+                            <path d="M22 33C17 36 19 45 28 49C36 52 43 49 46 45C38 44 29 39 22 33Z" fill="#F39200"/>
+                            <path d="M55 50C42 54 22 62 18 76C15 86 27 93 38 87C48 81 53 66 56 54" fill="#00965E"/>
+                            <path d="M26 67C22 72 24 79 31 78C36 77 41 70 43 63C37 64 31 65 26 67Z" fill="#F39200"/>
+                            <path d="M65 44C76 26 98 14 110 22C118 28 112 49 94 56C82 61 71 55 65 48" fill="#00965E"/>
+                            <path d="M68 46C80 31 96 22 106 27" stroke="#FFFFFF" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round"/>
+                            <path d="M98 33C103 36 101 45 92 49C84 52 77 49 74 45C82 44 91 39 98 33Z" fill="#FBB03B"/>
+                            <path d="M65 50C78 54 98 62 102 76C105 86 93 93 82 87C72 81 67 66 64 54" fill="#1E78B4"/>
+                            <path d="M94 67C98 72 96 79 89 78C84 77 79 70 77 63C83 64 89 65 94 67Z" fill="#FBB03B"/>
+                            <path d="M57 36C54 27 48 22 43 22" stroke="#F39200" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M63 36C66 27 72 22 77 22" stroke="#FBB03B" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M60 35C56 35 54 42 54 55C54 70 48 82 42 90L53 92C58 83 61 71 62 56C63 42 63 35 60 35Z" fill="#007A4D"/>
+                            <path d="M58 44C57 60 54 74 48 87" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="3.5 3.5" stroke-linecap="round"/>
+                            <path d="M107 8C101.5 8 97 12.5 97 18C97 25.5 107 35 107 35C107 35 117 25.5 117 18C117 12.5 112.5 8 107 8Z" fill="#F39200" stroke="#FFFFFF" stroke-width="2"/>
+                            <circle cx="107" cy="18" r="3.5" fill="#FFFFFF"/>
+                        </svg>
+                        <div>
+                            <div class="font-display font-extrabold text-2xl text-[#0A4D68]">Fi<span class="text-dz-green">Triki</span></div>
+                            <div class="font-extrabold text-lg text-[#0A4D68]" dir="rtl">في طريقي</div>
+                        </div>
+                        <p class="text-xs text-slate-500 font-semibold" data-i18n="cardSubLogo">69 Wilayas • GPS Direct • Profils Vérifiés</p>
+                    </div>
+                </div>
+
+                <!-- Clause légale visible -->
+                <div class="mt-6 p-4 rounded-2xl bg-amber-50/90 border border-amber-200 flex items-start gap-3 text-xs text-amber-950">
+                    <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                    <p data-i18n="disclaimerBanner">
+                        <strong>Clause de non-responsabilité :</strong> La plateforme <strong>FiTriki</strong> (Butterfly Express Algérie) agit uniquement en qualité d'<strong>intermédiaire technique</strong> de mise en relation et n'est pas responsable de l'exécution du transport. <button onclick="openTermsModal()" class="underline font-extrabold text-dz-green">Lire les CGU</button>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Choix direct de profil -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-sky-50 text-sky-800 text-xs font-extrabold">
+                            <i data-lucide="luggage" class="w-4 h-4"></i>
+                            <span data-i18n="rolePassengerTitle">Je suis Voyageur</span>
+                        </span>
+                        <h3 class="font-display font-bold text-xl text-slate-900" data-i18n="rolePassengerHeading">Réservez votre siège en toute confiance</h3>
+                        <p class="text-xs sm:text-sm text-slate-600" data-i18n="rolePassengerDesc">Trouvez un trajet confortable entre les 69 wilayas, suivez la position GPS du chauffeur en temps réel et évaluez votre voyage.</p>
+                    </div>
+                    <button onclick="openAuthModal('register', 'passenger')" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition-all" data-i18n="btnRegisterPassenger">
+                        S'inscrire comme Voyageur
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-dz-greenLight text-dz-green text-xs font-extrabold">
+                            <i data-lucide="car" class="w-4 h-4"></i>
+                            <span data-i18n="roleDriverTitle">Je suis Conducteur / Transporteur</span>
+                        </span>
+                        <h3 class="font-display font-bold text-xl text-slate-900" data-i18n="roleDriverHeading">Rentabilisez vos trajets inter-wilayas</h3>
+                        <p class="text-xs sm:text-sm text-slate-600" data-i18n="roleDriverDesc">Publiez vos itinéraires avec arrêts intermédiaires, faites valider votre dossier véhicule et gérez vos passagers en toute sécurité.</p>
+                    </div>
+                    <button onclick="openAuthModal('register', 'driver')" class="w-full py-3 rounded-xl bg-dz-green hover:bg-dz-greenHover text-white text-xs sm:text-sm font-bold transition-all" data-i18n="btnRegisterDriver">
+                        S'inscrire comme Conducteur
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- ONGLET 2 : RECHERCHE DE TRAJETS (69 WILAYAS)          -->
+        <!-- ===================================================== -->
+        <section id="tab-search" class="hidden space-y-6">
+            <!-- Bandeau Invité -->
+            <div id="guest-search-banner" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 text-xs sm:text-sm text-amber-950 font-semibold">
+                    <i data-lucide="info" class="w-5 h-5 text-amber-600 shrink-0"></i>
+                    <span data-i18n="guestBannerText">Vous naviguez en mode Invité. L'inscription est requise pour réserver un siège ou publier un trajet.</span>
+                </div>
+                <button onclick="openAuthModal('register')" class="px-4 py-2 rounded-xl bg-dz-green text-white text-xs font-bold shrink-0" data-i18n="authNavBtn">S'inscrire</button>
+            </div>
+
+            <!-- Formulaire de recherche -->
+            <form onsubmit="handleSearch(event)" class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                    <div class="md:col-span-5">
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="text-xs font-bold text-slate-700" data-i18n="fromLabel">Wilaya de départ</label>
+                            <button type="button" onclick="detectNearestWilaya('search-from')" class="text-[11px] font-bold text-sky-700 hover:underline flex items-center gap-1">
+                                <i data-lucide="locate-fixed" class="w-3 h-3"></i>
+                                <span data-i18n="myGpsBtn">Ma position GPS</span>
+                            </button>
+                        </div>
+                        <select id="search-from" onchange="renderRides()" class="wilaya-select w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-dz-green focus:outline-none"></select>
+                    </div>
+
+                    <div class="md:col-span-1 flex justify-center">
+                        <button type="button" onclick="swapWilayas()" title="Inverser" class="p-3 rounded-xl bg-slate-100 hover:bg-dz-greenLight text-slate-700 hover:text-dz-green transition-colors">
+                            <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="toLabel">Wilaya d'arrivée</label>
+                        <select id="search-to" onchange="renderRides()" class="wilaya-select w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-dz-green focus:outline-none"></select>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <button type="submit" class="w-full py-3 px-4 rounded-xl bg-dz-green hover:bg-dz-greenHover text-white text-sm font-extrabold shadow-sm transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                            <span data-i18n="searchBtn">Rechercher</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filtres rapides & Axes populaires -->
+                <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <label class="inline-flex items-center gap-1.5 font-semibold text-slate-700 cursor-pointer">
+                            <input type="checkbox" id="filter-women" onchange="renderRides()" class="rounded text-dz-green focus:ring-dz-green">
+                            <span data-i18n="filterWomen">Femmes / Famille uniquement</span>
+                        </label>
+                        <label class="inline-flex items-center gap-1.5 font-semibold text-slate-700 cursor-pointer">
+                            <input type="checkbox" id="filter-ac" onchange="renderRides()" class="rounded text-dz-green focus:ring-dz-green">
+                            <span data-i18n="filterAc">Climatisation</span>
+                        </label>
+                        <button type="button" onclick="resetFilters()" class="text-slate-500 hover:text-dz-red font-semibold underline" data-i18n="resetBtn">Réinitialiser</button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-slate-400 font-semibold" data-i18n="popularAxes">Axes populaires :</span>
+                        <button type="button" onclick="quickRoute('16','31')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-dz-greenLight text-slate-700 font-bold"><span class="ltr-num">16 → 31</span></button>
+                        <button type="button" onclick="quickRoute('16','25')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-dz-greenLight text-slate-700 font-bold"><span class="ltr-num">16 → 25</span></button>
+                        <button type="button" onclick="quickRoute('16','06')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-dz-greenLight text-slate-700 font-bold"><span class="ltr-num">16 → 06</span></button>
+                        <button type="button" onclick="quickRoute('31','13')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-dz-greenLight text-slate-700 font-bold"><span class="ltr-num">31 → 13</span></button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Barre résultats & Tri -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <p id="results-count" class="text-sm text-slate-600"></p>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-slate-500 font-semibold" data-i18n="sortLabel">Trier par :</span>
+                    <select id="sort-select" onchange="renderRides()" class="px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700">
+                        <option value="time" data-i18n="sortTime">Heure de départ</option>
+                        <option value="price-asc" data-i18n="sortPrice">Prix croissant (DZD)</option>
+                        <option value="rating" data-i18n="sortRating">Meilleure note</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Liste des trajets -->
+            <div id="rides-container" class="space-y-4"></div>
+
+            <!-- État vide -->
+            <div id="empty-state" class="hidden bg-white rounded-3xl border border-slate-200 p-10 text-center space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+                    <i data-lucide="search-x" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-slate-900" data-i18n="emptyTitle">Aucun trajet trouvé sur cet axe</h3>
+                <p class="text-xs text-slate-500" data-i18n="emptySub">Essayez une autre wilaya ou réinitialisez les filtres.</p>
+                <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-dz-green text-white text-xs font-bold" data-i18n="resetBtn">Réinitialiser</button>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- ONGLET 3 : MES RÉSERVATIONS                           -->
+        <!-- ===================================================== -->
+        <section id="tab-bookings" class="hidden space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="font-display font-extrabold text-2xl text-slate-900" data-i18n="bookingsHeading">Mes Réservations</h2>
+                    <p class="text-xs text-slate-500 mt-0.5" data-i18n="bookingsSub">Suivez votre chauffeur par GPS, évaluez votre trajet ou déclenchez une alerte SOS.</p>
+                </div>
+            </div>
+            <div id="bookings-list" class="space-y-4"></div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- ONGLET 4 : ESPACE CONDUCTEUR (COMMISSION 12%)         -->
+        <!-- ===================================================== -->
+        <section id="tab-driver-space" class="hidden space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="font-display font-extrabold text-2xl text-slate-900" data-i18n="driverSpaceHeading">Espace Conducteur & Commission (12%)</h2>
+                        <p class="text-xs text-slate-500 mt-0.5" data-i18n="driverSpaceSub">Suivi confidentiel des revenus, reversement de 12% à Butterfly Express Algérie et évaluation des passagers.</p>
+                    </div>
+                    <button onclick="settleDriverCommission()" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm" data-i18n="settleCommissionBtn">
+                        Régler la commission (12%) via BaridiMob / CIB
+                    </button>
+                </div>
+
+                <!-- Cartes financières -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="text-xs text-slate-500 font-semibold" data-i18n="driverTotalEarnedLabel">Total encaissé</span>
+                        <span id="driver-total-earned" class="ltr-num block font-display font-extrabold text-2xl text-slate-900 mt-1">0 DZD</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                        <span class="text-xs text-amber-800 font-semibold" data-i18n="driverCommissionDueLabel">Commission plateforme (12%)</span>
+                        <span id="driver-commission-due" class="ltr-num block font-display font-extrabold text-2xl text-amber-700 mt-1">0 DZD</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-dz-greenLight border border-emerald-200">
+                        <span class="text-xs text-dz-green font-semibold" data-i18n="driverNetGainLabel">Revenu net conducteur</span>
+                        <span id="driver-net-gain" class="ltr-num block font-display font-extrabold text-2xl text-dz-green mt-1">0 DZD</span>
+                    </div>
+                </div>
+
+                <!-- Liste des passagers à évaluer / suivre par GPS -->
+                <div class="space-y-3 pt-2">
+                    <h3 class="font-display font-bold text-base text-slate-900" data-i18n="driverPassengersHeading">Passagers récents (Suivi GPS & Évaluation)</h3>
+                    <div id="driver-passengers-list" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- ONGLET 5 : BACK-OFFICE CONTRÔLE ADMINISTRATEUR        -->
+        <!-- ===================================================== -->
+        <section id="tab-admin" class="hidden space-y-6">
+            <!-- Panneau Paramètres Service Client & Coordonnées Admin -->
+            <div class="bg-white rounded-3xl border border-indigo-200 p-6 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
+                            <i data-lucide="settings" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900" data-i18n="adminSettingsHeading">Paramètres & Coordonnées du Service Client</h3>
+                            <p class="text-xs text-slate-500" data-i18n="adminSettingsSub">Modifiez le numéro WhatsApp d'assistance et le code d'accès administrateur en temps réel.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form onsubmit="saveAdminSettings(event)" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="adminWhatsappLabel">Numéro WhatsApp Service Client (DZ) *</label>
+                        <input type="tel" id="admin-setting-whatsapp" required placeholder="0553 91 21 47" class="ltr-num w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:ring-2 focus:ring-indigo-600 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="adminRipLabel">RIP BaridiMob / CCP (Encaissement 12%) *</label>
+                        <input type="text" id="admin-setting-rip" required placeholder="00799999004123456789" class="ltr-num w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-mono font-bold focus:ring-2 focus:ring-indigo-600 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="adminNewCodeLabel">Code d'accès Admin (Optionnel)</label>
+                        <input type="text" id="admin-setting-code" placeholder="2026" class="ltr-num w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:ring-2 focus:ring-indigo-600 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-12 flex justify-end">
+                        <button type="submit" class="py-2.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="save" class="w-4 h-4"></i>
+                            <span data-i18n="adminSaveSettingsBtn">Enregistrer les coordonnées & RIP</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="font-display font-extrabold text-2xl text-slate-900" data-i18n="adminHeading">Contrôle & Validation des Inscriptions</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Back-Office Butterfly Express Algérie • Vérification NIN, CNIBE, Permis, Carte Grise & Assurance</p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 text-xs items-center">
+                        <button id="admin-filter-all" onclick="setAdminFilter('all')" class="px-3.5 py-2 rounded-xl font-bold bg-indigo-600 text-white" data-i18n="adminFilterAll">Tous</button>
+                        <button id="admin-filter-pending" onclick="setAdminFilter('pending')" class="px-3.5 py-2 rounded-xl font-semibold text-slate-600 hover:bg-slate-100"><span data-i18n="adminFilterPending">En attente</span> (<span id="admin-count-pending" class="ltr-num">0</span>)</button>
+                        <button id="admin-filter-approved" onclick="setAdminFilter('approved')" class="px-3.5 py-2 rounded-xl font-semibold text-slate-600 hover:bg-slate-100"><span data-i18n="adminFilterApproved">Validés</span> (<span id="admin-count-approved" class="ltr-num">0</span>)</button>
+                        <button id="admin-filter-rejected" onclick="setAdminFilter('rejected')" class="px-3.5 py-2 rounded-xl font-semibold text-slate-600 hover:bg-slate-100"><span data-i18n="adminFilterRejected">Refusés</span> (<span id="admin-count-rejected" class="ltr-num">0</span>)</button>
+                        <button onclick="logoutAdmin()" class="ms-1 px-3.5 py-2 rounded-xl bg-dz-red hover:bg-red-700 text-white font-extrabold shadow-sm transition-all flex items-center gap-1.5">
+                            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="adminLogoutBtn">Verrouiller / Déconnexion</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="admin-users-list" class="space-y-4"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 1 : INSCRIPTION & CONNEXION (VOYAGEUR / CONDUCTEUR) -->
+    <!-- ========================================================= -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+            <div class="bg-dz-green px-6 py-4 text-white flex justify-between items-center">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="user-plus" class="w-5 h-5"></i>
+                    <h3 class="font-display font-bold text-lg" data-i18n="authModalTitle">Inscription / Connexion FiTriki</h3>
+                </div>
+                <button onclick="closeAuthModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Bascule Inscription / Connexion -->
+            <div class="px-6 pt-4 flex gap-2 border-b border-slate-100 pb-3">
+                <button id="auth-tab-register" onclick="switchAuthSubTab('register')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-dz-greenLight text-dz-green" data-i18n="authTabRegister">Créer un compte</button>
+                <button id="auth-tab-login" onclick="switchAuthSubTab('login')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100" data-i18n="authTabLogin">Déjà inscrit (Connexion)</button>
+            </div>
+
+            <!-- Formulaire Inscription -->
+            <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+                <input type="hidden" id="reg-role" value="passenger">
+
+                <!-- Choix Rôle -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-2" data-i18n="chooseProfileLabel">1. Choisissez votre profil *</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" id="role-card-passenger" onclick="selectAuthRole('passenger')" class="text-start p-4 rounded-2xl border-2 border-dz-green bg-dz-greenLight/50 transition-all relative">
+                            <span class="font-display font-bold text-sm text-slate-900 block" data-i18n="rolePassengerOpt">🎒 Voyageur / Passager</span>
+                            <span class="text-xs text-slate-600 mt-0.5 block" data-i18n="rolePassengerOptSub">Je cherche un trajet entre wilayas</span>
+                        </button>
+                        <button type="button" id="role-card-driver" onclick="selectAuthRole('driver')" class="text-start p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition-all relative">
+                            <span class="font-display font-bold text-sm text-slate-900 block" data-i18n="roleDriverOpt">🚗 Conducteur / Transporteur</span>
+                            <span class="text-xs text-slate-600 mt-0.5 block" data-i18n="roleDriverOptSub">Je propose des places dans mon véhicule</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Coordonnées personnelles -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="fullNameLabel">Nom et Prénom *</label>
+                        <input type="text" id="reg-name" required placeholder="Ex: Yacine Bensalem" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="phoneLabel">Téléphone mobile (DZ) *</label>
+                        <input type="tel" id="reg-phone" required placeholder="0550 12 34 56" class="ltr-num w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="text-xs font-bold text-slate-700" data-i18n="wilayaResLabel">Wilaya de résidence *</label>
+                            <button type="button" onclick="detectNearestWilaya('reg-wilaya')" class="text-[11px] font-bold text-sky-700 hover:underline" data-i18n="myGpsBtn">Ma position GPS</button>
+                        </div>
+                        <select id="reg-wilaya" required class="wilaya-select-no-all w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="ninLabel">Numéro d'Identification National (NIN) *</label>
+                        <input type="text" id="reg-nin" required placeholder="109901600123456789" class="ltr-num w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    </div>
+                </div>
+
+                <!-- Pièce d'identité obligatoire (Tous profils) -->
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <label class="block text-xs font-bold text-slate-800" data-i18n="idCardUploadLabel">Copie Carte Nationale Biométrique (CNIBE) ou Passeport *</label>
+                    <input type="file" accept="image/*,.pdf" onchange="handleFilePreview(this, 'badge-cnibe')" class="text-xs text-slate-600">
+                    <span id="badge-cnibe" class="hidden inline-block text-[11px] font-bold text-dz-green"></span>
+                </div>
+
+                <!-- Champs supplémentaires Conducteur (Dossier + Commission 12% visible uniquement ici) -->
+                <div id="driver-extra-fields" class="hidden space-y-4 p-4 rounded-2xl bg-amber-50/60 border border-amber-200">
+                    <h4 class="font-display font-bold text-sm text-amber-950" data-i18n="driverDocsHeading">Dossier Conducteur & Coordonnées du Véhicule</h4>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="carModelLabel">Marque, Modèle & Année *</label>
+                            <input type="text" id="reg-car" placeholder="Ex: Dacia Sandero Stepway 2023" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="carColorLabel">Couleur du véhicule *</label>
+                            <input type="text" id="reg-car-color" placeholder="Ex: Blanc / Gris" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="carPlateLabel">Matricule (Immatriculation) *</label>
+                            <input type="text" id="reg-plate" placeholder="01234-123-16" class="ltr-num w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="carSeatsLabel">Nombre de places passagers</label>
+                            <select id="reg-car-seats" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs">
+                                <option value="3">3 places</option>
+                                <option value="4" selected>4 places</option>
+                                <option value="6">6 places (7 places)</option>
+                                <option value="8">8 places (Minibus)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="comfortTierLabel">Catégorie du véhicule</label>
+                            <select id="reg-comfort-tier" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs">
+                                <option value="semi-confort">Semi-confort</option>
+                                <option value="confort" selected>Confort</option>
+                                <option value="luxe">Luxe / VIP</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3 pt-4 text-xs">
+                            <label class="inline-flex items-center gap-1.5 font-semibold"><input type="checkbox" id="opt-clim" checked> Climatisation</label>
+                            <label class="inline-flex items-center gap-1.5 font-semibold"><input type="checkbox" id="reg-women-pref"> Femmes / Famille</label>
+                        </div>
+                    </div>
+
+                    <!-- Téléversement documents obligatoires -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                        <div class="p-2.5 bg-white rounded-xl border border-slate-200">
+                            <span class="font-bold block mb-1">Permis de conduire (Recto) *</span>
+                            <input type="file" accept="image/*,.pdf" onchange="handleFilePreview(this, 'badge-p-recto')">
+                            <span id="badge-p-recto" class="hidden block text-[10px] font-bold text-dz-green mt-1"></span>
+                        </div>
+                        <div class="p-2.5 bg-white rounded-xl border border-slate-200">
+                            <span class="font-bold block mb-1">Permis de conduire (Verso) *</span>
+                            <input type="file" accept="image/*,.pdf" onchange="handleFilePreview(this, 'badge-p-verso')">
+                            <span id="badge-p-verso" class="hidden block text-[10px] font-bold text-dz-green mt-1"></span>
+                        </div>
+                        <div class="p-2.5 bg-white rounded-xl border border-slate-200">
+                            <span class="font-bold block mb-1">Carte Grise *</span>
+                            <input type="file" accept="image/*,.pdf" onchange="handleFilePreview(this, 'badge-cg')">
+                            <span id="badge-cg" class="hidden block text-[10px] font-bold text-dz-green mt-1"></span>
+                        </div>
+                        <div class="p-2.5 bg-white rounded-xl border border-slate-200">
+                            <span class="font-bold block mb-1">Attestation d'Assurance *</span>
+                            <input type="file" accept="image/*,.pdf" onchange="handleFilePreview(this, 'badge-assur')">
+                            <span id="badge-assur" class="hidden block text-[10px] font-bold text-dz-green mt-1"></span>
+                        </div>
+                    </div>
+
+                    <!-- 4 photos temps réel du véhicule -->
+                    <div class="space-y-1.5 text-xs">
+                        <span class="font-bold text-slate-800 block">4 Photos du véhicule en temps réel (Avant, Arrière, Côté Droit, Côté Gauche) :</span>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <label class="p-2 bg-white rounded-xl border border-dashed border-slate-300 text-center cursor-pointer">
+                                <span class="block font-bold text-[11px]">Avant</span>
+                                <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleCarImagePreview(this, 'img-car-front')">
+                                <img id="img-car-front" class="hidden w-full h-12 object-cover rounded mt-1">
+                            </label>
+                            <label class="p-2 bg-white rounded-xl border border-dashed border-slate-300 text-center cursor-pointer">
+                                <span class="block font-bold text-[11px]">Arrière</span>
+                                <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleCarImagePreview(this, 'img-car-back')">
+                                <img id="img-car-back" class="hidden w-full h-12 object-cover rounded mt-1">
+                            </label>
+                            <label class="p-2 bg-white rounded-xl border border-dashed border-slate-300 text-center cursor-pointer">
+                                <span class="block font-bold text-[11px]">Côté Droit</span>
+                                <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleCarImagePreview(this, 'img-car-right')">
+                                <img id="img-car-right" class="hidden w-full h-12 object-cover rounded mt-1">
+                            </label>
+                            <label class="p-2 bg-white rounded-xl border border-dashed border-slate-300 text-center cursor-pointer">
+                                <span class="block font-bold text-[11px]">Côté Gauche</span>
+                                <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleCarImagePreview(this, 'img-car-left')">
+                                <img id="img-car-left" class="hidden w-full h-12 object-cover rounded mt-1">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Engagement Commission 12% (Visible uniquement par le conducteur à l'ouverture du compte) -->
+                    <label class="flex items-start gap-2 text-xs text-amber-950 font-semibold bg-amber-100/80 p-3 rounded-xl border border-amber-300">
+                        <input type="checkbox" id="driver-commission-accept" class="mt-0.5">
+                        <span>Je m'engage en tant que conducteur à reverser une commission de <strong class="ltr-num">12%</strong> sur chaque prestation réalisée à la société <strong>Butterfly Express Algérie</strong>.</span>
+                    </label>
+                </div>
+
+                <!-- Acceptation CGU obligatoire -->
+                <label class="flex items-start gap-2 text-xs text-slate-700 font-semibold">
+                    <input type="checkbox" required class="mt-0.5">
+                    <span>J'accepte les <button type="button" onclick="openTermsModal()" class="text-dz-green underline font-bold">Conditions Générales d'Utilisation (CGU)</button> et reconnais que Butterfly Express Algérie agit uniquement en tant qu'intermédiaire technique.</span>
+                </label>
+
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-dz-green hover:bg-dz-greenHover text-white font-extrabold text-sm shadow-lg" data-i18n="submitRegisterBtn">
+                    Valider mon inscription
+                </button>
+            </form>
+
+            <!-- Formulaire Connexion -->
+            <form id="login-form" onsubmit="handleLoginSubmit(event)" class="hidden p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="phoneLabel">Téléphone mobile (DZ) *</label>
+                    <input type="tel" id="login-phone" required placeholder="0550 12 34 56" class="ltr-num w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="passwordLabel">Mot de passe *</label>
+                    <input type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-dz-green hover:bg-dz-greenHover text-white font-extrabold text-sm" data-i18n="submitLoginBtn">
+                    Se connecter
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 2 : PUBLIER UN TRAJET                               -->
+    <!-- ========================================================= -->
+    <div id="publish-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+            <div class="bg-dz-green px-6 py-4 text-white flex justify-between items-center">
+                <h3 class="font-display font-bold text-lg" data-i18n="publishModalTitle">Publier un trajet inter-wilayas</h3>
+                <button onclick="closePublishModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="handlePublishRide(event)" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Wilaya de départ *</label>
+                        <select id="pub-from" required class="wilaya-select-no-all w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Wilaya d'arrivée *</label>
+                        <select id="pub-to" required class="wilaya-select-no-all w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Point de rendez-vous départ *</label>
+                        <input type="text" id="pub-pickup" required placeholder="Ex: Gare routière Caroubier" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Point de dépose arrivée *</label>
+                        <input type="text" id="pub-dropoff" required placeholder="Ex: Place du 1er Novembre" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                    </div>
+                </div>
+
+                <!-- Arrêts intermédiaires -->
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-800">Arrêts intermédiaires sur l'itinéraire</span>
+                        <button type="button" onclick="addRouteStop()" class="text-xs font-bold text-dz-green hover:underline">+ Ajouter un arrêt</button>
+                    </div>
+                    <div id="pub-stops-list" class="space-y-2"></div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Date *</label>
+                        <input type="date" id="pub-date" required class="ltr-num w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Heure *</label>
+                        <input type="time" id="pub-time" required value="07:30" class="ltr-num w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Prix / place (DZD) *</label>
+                        <input type="number" id="pub-price" required value="1500" min="100" step="50" class="ltr-num w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Places *</label>
+                        <input type="number" id="pub-seats" required value="3" min="1" max="8" class="ltr-num w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <input type="text" id="pub-driver" required placeholder="Nom conducteur" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                    <input type="tel" id="pub-phone" required placeholder="Téléphone DZ" class="ltr-num px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                    <input type="text" id="pub-car" required placeholder="Véhicule" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                </div>
+
+                <div class="flex flex-wrap gap-4 text-xs">
+                    <label class="inline-flex items-center gap-1.5 font-semibold"><input type="checkbox" id="pub-ac" checked> Climatisation</label>
+                    <label class="inline-flex items-center gap-1.5 font-semibold"><input type="checkbox" id="pub-women"> Femmes / Famille</label>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-dz-green hover:bg-dz-greenHover text-white font-extrabold text-sm">Publier l'annonce</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 3 : RÉSERVER UNE PLACE                              -->
+    <!-- ========================================================= -->
+    <div id="book-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+            <div class="bg-dz-green px-6 py-4 text-white flex justify-between items-center">
+                <h3 id="book-route-title" class="font-display font-bold text-base sm:text-lg">Réserver votre place</h3>
+                <button onclick="closeBookModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="handleConfirmBooking(event)" class="p-6 space-y-4">
+                <div id="book-summary-box" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1.5"></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nombre de places</label>
+                        <select id="book-seats-count" onchange="updateBookingTotal()" class="ltr-num w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Total à payer</label>
+                        <div id="book-total-price" class="ltr-num px-3 py-2.5 bg-dz-greenLight text-dz-green rounded-xl text-sm font-extrabold">0 DZD</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input type="text" id="book-passenger-name" required placeholder="Votre nom complet" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                    <input type="tel" id="book-passenger-phone" required placeholder="Votre téléphone DZ" class="ltr-num px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 text-xs">
+                    <label id="pay-cash-card" class="cursor-pointer border-2 border-dz-green bg-dz-greenLight/40 rounded-xl p-3 flex items-start gap-2">
+                        <input type="radio" name="payment" value="cash" checked onchange="highlightPayment()">
+                        <span class="font-bold">Espèces au départ</span>
+                    </label>
+                    <label id="pay-cib-card" class="cursor-pointer border border-slate-200 rounded-xl p-3 flex items-start gap-2">
+                        <input type="radio" name="payment" value="cib" onchange="highlightPayment()">
+                        <span class="font-bold">BaridiMob / Carte CIB</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-dz-green hover:bg-dz-greenHover text-white font-extrabold text-sm">Confirmer la réservation</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 4 : ÉVALUATION MUTUELLE (CHAUFFEUR <-> PASSAGER)    -->
+    <!-- ========================================================= -->
+    <div id="rating-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+            <div class="bg-amber-500 px-6 py-4 text-white flex justify-between items-center">
+                <h3 id="rating-modal-title" class="font-display font-bold text-lg">Évaluer le trajet</h3>
+                <button onclick="closeRatingModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="handleRatingSubmit(event)" class="p-6 space-y-4">
+                <p id="rating-target-desc" class="text-xs font-bold text-slate-700"></p>
+                <div class="flex justify-center gap-2 py-2">
+                    <button type="button" data-star="1" onclick="setRatingStars(1)" class="star-btn p-1"><i data-lucide="star" class="w-7 h-7 fill-amber-400 text-amber-400"></i></button>
+                    <button type="button" data-star="2" onclick="setRatingStars(2)" class="star-btn p-1"><i data-lucide="star" class="w-7 h-7 fill-amber-400 text-amber-400"></i></button>
+                    <button type="button" data-star="3" onclick="setRatingStars(3)" class="star-btn p-1"><i data-lucide="star" class="w-7 h-7 fill-amber-400 text-amber-400"></i></button>
+                    <button type="button" data-star="4" onclick="setRatingStars(4)" class="star-btn p-1"><i data-lucide="star" class="w-7 h-7 fill-amber-400 text-amber-400"></i></button>
+                    <button type="button" data-star="5" onclick="setRatingStars(5)" class="star-btn p-1"><i data-lucide="star" class="w-7 h-7 fill-amber-400 text-amber-400"></i></button>
+                </div>
+                <textarea id="rating-comment" rows="3" placeholder="Votre avis sur la ponctualité et le respect..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
+                <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm">Envoyer l'évaluation</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 5 : ALERTE D'URGENCE SOS                            -->
+    <!-- ========================================================= -->
+    <div id="sos-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border-2 border-dz-red overflow-hidden my-8">
+            <div class="bg-dz-red px-6 py-4 text-white flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="siren" class="w-5 h-5"></i>
+                    <h3 class="font-display font-bold text-lg">Alerte Urgence SOS — FiTriki</h3>
+                </div>
+                <button onclick="closeSosModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="handleSosAlertSubmit(event)" class="p-6 space-y-4">
+                <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                    <a href="tel:1548" class="p-3 rounded-xl bg-blue-50 border border-blue-200 font-extrabold text-blue-900">Police<span class="ltr-num block text-base mt-0.5">1548</span></a>
+                    <a href="tel:1055" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 font-extrabold text-emerald-900">Gendarmerie<span class="ltr-num block text-base mt-0.5">1055</span></a>
+                    <a href="tel:14" class="p-3 rounded-xl bg-red-50 border border-red-200 font-extrabold text-red-900">Protection Civile<span class="ltr-num block text-base mt-0.5">14</span></a>
+                </div>
+                <div id="sos-gps-coords" class="ltr-num p-2.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-800 text-center">GPS: 36.7538° N, 3.0588° E</div>
+                <textarea id="sos-details" rows="2" placeholder="Précisez la situation d'urgence..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
+                <button type="submit" class="w-full py-3 rounded-xl bg-dz-red hover:bg-red-700 text-white font-extrabold text-sm">Transmettre l'alerte prioritaire</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 6 : GÉOLOCALISATION EN TEMPS RÉEL (2 PARTIES)       -->
+    <!-- ========================================================= -->
+    <div id="live-gps-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+            <div class="bg-sky-600 px-6 py-4 text-white flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="locate-fixed" class="w-5 h-5"></i>
+                    <h3 class="font-display font-bold text-lg" data-i18n="liveGpsTitle">Suivi GPS en Direct (Conducteur & Voyageur)</h3>
+                </div>
+                <button onclick="closeLiveGpsModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="p-6 space-y-4">
+                <!-- Radar visuel de rapprochement -->
+                <div class="p-4 rounded-2xl bg-slate-900 text-white space-y-3">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold text-sky-300">🚗 <span id="gps-driver-name-tag">Conducteur</span></span>
+                        <span id="gps-distance-badge" class="ltr-num px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-extrabold">~ 1.6 km</span>
+                        <span class="font-bold text-amber-300">🎒 <span id="gps-passenger-name-tag">Voyageur</span></span>
+                    </div>
+                    <div class="relative h-3 bg-slate-700 rounded-full overflow-hidden">
+                        <div id="gps-progress-bar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-500" style="width: 64%;"></div>
+                        <span id="gps-driver-marker" class="absolute top-0 w-3 h-3 rounded-full bg-white shadow" style="left: 58%;"></span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="p-3 rounded-xl bg-sky-50 border border-sky-200">
+                        <span class="font-bold text-sky-900 block">Position GPS Conducteur</span>
+                        <span id="gps-driver-coords" class="ltr-num font-mono font-bold text-slate-800 mt-1 block">36.74530° N, 3.05260° E</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                        <span class="font-bold text-amber-900 block">Position GPS Voyageur</span>
+                        <span id="gps-passenger-coords" class="ltr-num font-mono font-bold text-slate-800 mt-1 block">36.76230° N, 3.06500° E</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2.5">
+                    <button type="button" onclick="refreshDualGps(false)" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">Actualiser GPS</button>
+                    <a id="gps-open-maps-link" href="https://www.google.com/maps" target="_blank" rel="noopener" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold text-center">Ouvrir dans Google Maps</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 7 : CONDITIONS GÉNÉRALES D'UTILISATION (CGU)        -->
+    <!-- ========================================================= -->
+    <div id="terms-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+            <div class="bg-slate-900 px-6 py-4 text-white flex justify-between items-center">
+                <h3 class="font-display font-bold text-lg" data-i18n="termsModalTitle">Conditions Générales d'Utilisation & Clause Légale</h3>
+                <button onclick="closeTermsModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="terms-content" class="p-6 space-y-4 text-xs sm:text-sm text-slate-700 max-h-[70vh] overflow-y-auto"></div>
+            <div class="px-6 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
+                <button onclick="closeTermsModal()" class="px-5 py-2 rounded-xl bg-dz-green text-white text-xs font-bold">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 8 : ACCÈS SÉCURISÉ ADMINISTRATEUR (BUTTERFLY)       -->
+    <!-- ========================================================= -->
+    <div id="admin-gate-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+            <div class="bg-indigo-700 px-6 py-5 text-white flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
+                        <i data-lucide="lock" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg" data-i18n="adminGateTitle">Accès Réservé Administration</h3>
+                        <p class="text-indigo-100 text-xs mt-0.5">Butterfly Express Algérie</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminGate()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+                <p class="text-xs text-slate-600" data-i18n="adminGateDesc">Saisissez le code administrateur de Butterfly Express Algérie pour accéder au contrôle des dossiers (Code démo : <strong class="ltr-num text-indigo-700">2026</strong>).</p>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="adminCodeLabel">Code d'accès Administrateur *</label>
+                    <input type="password" id="admin-access-code" required placeholder="••••" class="ltr-num w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-base font-bold tracking-widest focus:ring-2 focus:ring-indigo-600 focus:outline-none">
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeAdminGate()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50" data-i18n="cancelBtn">Annuler</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-md" data-i18n="adminUnlockBtn">Déverrouiller</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 9 : RÈGLEMENT COMMISSION 12% (BARIDIMOB / EN LIGNE) -->
+    <!-- ========================================================= -->
+    <div id="commission-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+            <div class="bg-amber-600 px-6 py-4 text-white flex justify-between items-center">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="wallet" class="w-5 h-5"></i>
+                    <h3 class="font-display font-bold text-base sm:text-lg" data-i18n="commModalTitle">Reversement Commission (12%)</h3>
+                </div>
+                <button onclick="closeCommissionModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-between">
+                    <span class="text-xs font-bold text-amber-950" data-i18n="commAmountToPayLabel">Montant de la commission (12%) à régler :</span>
+                    <span id="comm-modal-amount" class="ltr-num font-display font-extrabold text-xl text-amber-800">0 DZD</span>
+                </div>
+
+                <!-- Choix du mode de règlement -->
+                <div class="grid grid-cols-2 gap-2.5 text-xs">
+                    <button type="button" id="comm-tab-baridimob" onclick="switchCommissionMethod('baridimob')" class="p-3 rounded-xl border-2 border-dz-green bg-dz-greenLight/50 font-extrabold text-slate-900 text-center">
+                        📱 Virement BaridiMob / CCP
+                    </button>
+                    <button type="button" id="comm-tab-online" onclick="switchCommissionMethod('online')" class="p-3 rounded-xl border border-slate-200 bg-white font-bold text-slate-600 text-center">
+                        💳 Paiement en ligne (CIB / Edahabia)
+                    </button>
+                </div>
+
+                <!-- Option A : BaridiMob avec copie RIP -->
+                <form id="comm-form-baridimob" onsubmit="submitCommissionPayment(event, 'BaridiMob')" class="space-y-3">
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                        <span class="text-[11px] font-bold text-slate-500 block">RIP BaridiMob officiel — Butterfly Express Algérie :</span>
+                        <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-slate-200">
+                            <span id="comm-rip-display" class="ltr-num font-mono font-extrabold text-sm text-slate-900 select-all">00799999004123456789</span>
+                            <button type="button" onclick="copyBaridiMobRip()" class="px-3 py-1.5 rounded-lg bg-dz-green hover:bg-dz-greenHover text-white text-xs font-extrabold shrink-0 flex items-center gap-1">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span data-i18n="copyRipBtn">Copier le numéro</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">N° de transaction / Référence BaridiMob *</label>
+                        <input type="text" id="comm-baridi-ref" required placeholder="Ex: TR-98451236" class="ltr-num w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                    </div>
+
+                    <div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-xs">
+                        <span class="font-bold text-slate-700 block mb-1">Capture du reçu BaridiMob (Optionnel) :</span>
+                        <input type="file" accept="image/*,.pdf" class="text-xs text-slate-600">
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-xl bg-dz-green hover:bg-dz-greenHover text-white font-extrabold text-sm shadow-md">
+                        Confirmer l'envoi BaridiMob
+                    </button>
+                </form>
+
+                <!-- Option B : Paiement en ligne CIB / Edahabia -->
+                <form id="comm-form-online" onsubmit="submitCommissionPayment(event, 'Carte CIB / Edahabia')" class="hidden space-y-3">
+                    <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-xs text-sky-950 font-semibold">
+                        Paiement électronique sécurisé SATIM / Poste Algérie (Carte Edahabia ou CIB). Validation instantanée de votre solde.
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Numéro de carte Edahabia / CIB *</label>
+                        <input type="text" required placeholder="6280 •••• •••• ••••" maxlength="19" class="ltr-num w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono font-bold">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Expiration (MM/AA) *</label>
+                            <input type="text" required placeholder="08/28" maxlength="5" class="ltr-num w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Code CVC2 *</label>
+                            <input type="password" required placeholder="•••" maxlength="3" class="ltr-num w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm shadow-md">
+                        Payer en ligne maintenant
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CONTENEUR DE NOTIFICATIONS (TOAST)                        -->
+    <!-- ========================================================= -->
+    <div id="toast-container" class="fixed bottom-20 end-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ========================================================= -->
+    <!-- BOUTON FLOTTANT CONTACT WHATSAPP SERVICE CLIENT           -->
+    <!-- ========================================================= -->
+    <a id="floating-whatsapp-link" href="https://wa.me/213553912147?text=Bonjour%20Butterfly%20Express%20Alg%C3%A9rie%20(FiTriki)%2C%20j%27ai%20besoin%20d%27assistance." target="_blank" rel="noopener" aria-label="Contacter le service client via WhatsApp : 0553912147" class="fixed bottom-5 end-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-xl shadow-[#25D366]/30 border-2 border-white transition-transform hover:scale-105 active:scale-95">
+        <svg viewBox="0 0 24 24" class="w-6 h-6 fill-current shrink-0" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+        </svg>
+        <div class="text-start leading-tight">
+            <span class="block text-[11px] font-extrabold" data-i18n="whatsappSupportLabel">Service Client WhatsApp</span>
+            <span id="floating-whatsapp-number" class="ltr-num block text-xs font-bold opacity-95">0553 91 21 47</span>
+        </div>
+    </a>
+
+    <!-- ========================================================= -->
+    <!-- PIED DE PAGE & MENTIONS BUTTERFLY EXPRESS ALGÉRIE         -->
+    <!-- ========================================================= -->
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <div class="flex items-center gap-2.5">
+                    <svg viewBox="0 0 120 100" class="w-8 h-7 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo FiTriki">
+                        <path d="M55 44C44 26 22 14 10 22C2 28 8 49 26 56C38 61 49 55 55 48" fill="#1E78B4"/>
+                        <path d="M55 50C42 54 22 62 18 76C15 86 27 93 38 87C48 81 53 66 56 54" fill="#00965E"/>
+                        <path d="M65 44C76 26 98 14 110 22C118 28 112 49 94 56C82 61 71 55 65 48" fill="#00965E"/>
+                        <path d="M65 50C78 54 98 62 102 76C105 86 93 93 82 87C72 81 67 66 64 54" fill="#1E78B4"/>
+                        <path d="M60 35C56 35 54 42 54 55C54 70 48 82 42 90L53 92C58 83 61 71 62 56C63 42 63 35 60 35Z" fill="#007A4D"/>
+                        <path d="M107 8C101.5 8 97 12.5 97 18C97 25.5 107 35 107 35C107 35 117 25.5 117 18C117 12.5 112.5 8 107 8Z" fill="#F39200"/>
+                    </svg>
+                    <span class="font-bold text-slate-800">FiTriki | في طريقي</span>
+                    <span>•</span>
+                    <span class="font-extrabold text-slate-800">Butterfly Express Algérie</span>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-3 text-center">
+                    <a id="footer-whatsapp-link" href="https://wa.me/213553912147?text=Bonjour%20Butterfly%20Express%20Alg%C3%A9rie%20(FiTriki)%2C%20j%27ai%20besoin%20d%27assistance." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#25D366]/15 text-[#006233] font-extrabold hover:bg-[#25D366]/25 transition-colors">
+                        <span>WhatsApp Service :</span>
+                        <span id="footer-whatsapp-number" class="ltr-num">0553 91 21 47</span>
+                    </a>
+                    <span>•</span>
+                    <button onclick="openTermsModal()" class="text-dz-green font-bold hover:underline" data-i18n="footerCgu">Conditions d'utilisation & Non-responsabilité</button>
+                    <span>•</span>
+                    <span data-i18n="footerTagline">Intermédiaire de covoiturage sur les 69 Wilayas</span>
+                </div>
+            </div>
+            <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-slate-500 text-center">
+                <span class="font-bold text-slate-700">Butterfly Express Algérie</span>
+                <span>•</span>
+                <span><strong data-i18n="rcLabel">RC N° :</strong> <span class="ltr-num font-semibold text-slate-700">16/001002879 B 09</span></span>
+                <span>•</span>
+                <span><strong data-i18n="nifLabel">N° Fiscale :</strong> <span class="ltr-num font-semibold text-slate-700">00916459034237</span></span>
+                <span>•</span>
+                <span><strong data-i18n="nisLabel">N° Article :</strong> <span class="ltr-num font-semibold text-slate-700">16450170098</span></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- LOGIQUE JAVASCRIPT COMPLÈTE (69 WILAYAS, GPS 2 PARTIES)   -->
+    <!-- ========================================================= -->
+    <script>
+        // =========================================================
+        // DONNÉES OFFICIELLES DES 69 WILAYAS D'ALGÉRIE (01 À 69)
+        // =========================================================
+        const WILAYAS = [
+            { code: '01', fr: 'Adrar', ar: 'أدرار', lat: 27.8742, lng: -0.2939 },
+            { code: '02', fr: 'Chlef', ar: 'الشلف', lat: 36.1653, lng: 1.3345 },
+            { code: '03', fr: 'Laghouat', ar: 'الأغواط', lat: 33.8000, lng: 2.8651 },
+            { code: '04', fr: 'Oum El Bouaghi', ar: 'أم البواقي', lat: 35.8754, lng: 7.1135 },
+            { code: '05', fr: 'Batna', ar: 'باتنة', lat: 35.5559, lng: 6.1741 },
+            { code: '06', fr: 'Béjaïa', ar: 'بجاية', lat: 36.7525, lng: 5.0556 },
+            { code: '07', fr: 'Biskra', ar: 'بسكرة', lat: 34.8481, lng: 5.7248 },
+            { code: '08', fr: 'Béchar', ar: 'بشار', lat: 31.6167, lng: -2.2167 },
+            { code: '09', fr: 'Blida', ar: 'البليدة', lat: 36.4700, lng: 2.8277 },
+            { code: '10', fr: 'Bouira', ar: 'البويرة', lat: 36.3749, lng: 3.9020 },
+            { code: '11', fr: 'Tamanrasset', ar: 'تمنراست', lat: 22.7850, lng: 5.5228 },
+            { code: '12', fr: 'Tébessa', ar: 'تبسة', lat: 35.4042, lng: 8.1242 },
+            { code: '13', fr: 'Tlemcen', ar: 'تلمسان', lat: 34.8783, lng: -1.3150 },
+            { code: '14', fr: 'Tiaret', ar: 'تيارت', lat: 35.3710, lng: 1.3170 },
+            { code: '15', fr: 'Tizi Ouzou', ar: 'تيزي وزو', lat: 36.7118, lng: 4.0459 },
+            { code: '16', fr: 'Alger', ar: 'الجزائر', lat: 36.7538, lng: 3.0588 },
+            { code: '17', fr: 'Djelfa', ar: 'الجلفة', lat: 34.6728, lng: 3.2630 },
+            { code: '18', fr: 'Jijel', ar: 'جيجل', lat: 36.8205, lng: 5.7667 },
+            { code: '19', fr: 'Sétif', ar: 'سطيف', lat: 36.1911, lng: 5.4137 },
+            { code: '20', fr: 'Saïda', ar: 'سعيدة', lat: 34.8303, lng: 0.1517 },
+            { code: '21', fr: 'Skikda', ar: 'سكيكدة', lat: 36.8762, lng: 6.9092 },
+            { code: '22', fr: 'Sidi Bel Abbès', ar: 'سيدي بلعباس', lat: 35.1899, lng: -0.6308 },
+            { code: '23', fr: 'Annaba', ar: 'عنابة', lat: 36.9000, lng: 7.7667 },
+            { code: '24', fr: 'Guelma', ar: 'قالمة', lat: 36.4621, lng: 7.4261 },
+            { code: '25', fr: 'Constantine', ar: 'قسنطينة', lat: 36.3650, lng: 6.6147 },
+            { code: '26', fr: 'Médéa', ar: 'المدية', lat: 36.2642, lng: 2.7539 },
+            { code: '27', fr: 'Mostaganem', ar: 'مستغانم', lat: 35.9311, lng: 0.0892 },
+            { code: '28', fr: "M'Sila", ar: 'المسيلة', lat: 35.7058, lng: 4.5419 },
+            { code: '29', fr: 'Mascara', ar: 'معسكر', lat: 35.3966, lng: 0.1403 },
+            { code: '30', fr: 'Ouargla', ar: 'ورقلة', lat: 31.9493, lng: 5.3250 },
+            { code: '31', fr: 'Oran', ar: 'وهران', lat: 35.6971, lng: -0.6308 },
+            { code: '32', fr: 'El Bayadh', ar: 'البيض', lat: 33.6832, lng: 1.0193 },
+            { code: '33', fr: 'Illizi', ar: 'إليزي', lat: 26.4833, lng: 8.4667 },
+            { code: '34', fr: 'Bordj Bou Arréridj', ar: 'برج بوعريريج', lat: 36.0732, lng: 4.7611 },
+            { code: '35', fr: 'Boumerdès', ar: 'بومرداس', lat: 36.7664, lng: 3.4772 },
+            { code: '36', fr: 'El Tarf', ar: 'الطارف', lat: 36.7672, lng: 8.3138 },
+            { code: '37', fr: 'Tindouf', ar: 'تندوف', lat: 27.6711, lng: -8.1474 },
+            { code: '38', fr: 'Tissemsilt', ar: 'تيسمسيلت', lat: 35.6072, lng: 1.8108 },
+            { code: '39', fr: 'El Oued', ar: 'الوادي', lat: 33.3561, lng: 6.8632 },
+            { code: '40', fr: 'Khenchela', ar: 'خنشلة', lat: 35.4358, lng: 7.1433 },
+            { code: '41', fr: 'Souk Ahras', ar: 'سوق أهراس', lat: 36.2864, lng: 7.9511 },
+            { code: '42', fr: 'Tipaza', ar: 'تيبازة', lat: 36.5897, lng: 2.4475 },
+            { code: '43', fr: 'Mila', ar: 'ميلة', lat: 36.4503, lng: 6.2644 },
+            { code: '44', fr: 'Aïn Defla', ar: 'عين الدفلى', lat: 36.2640, lng: 1.9679 },
+            { code: '45', fr: 'Naâma', ar: 'النعامة', lat: 33.2667, lng: -0.3167 },
+            { code: '46', fr: 'Aïn Témouchent', ar: 'عين تموشنت', lat: 35.2975, lng: -1.1404 },
+            { code: '47', fr: 'Ghardaïa', ar: 'غرداية', lat: 32.4909, lng: 3.6735 },
+            { code: '48', fr: 'Relizane', ar: 'غليزان', lat: 35.7373, lng: 0.5560 },
+            { code: '49', fr: 'Timimoun', ar: 'تيميمون', lat: 29.2639, lng: 0.2310 },
+            { code: '50', fr: 'Bordj Badji Mokhtar', ar: 'برج باجي مختار', lat: 21.3278, lng: 0.9556 },
+            { code: '51', fr: 'Ouled Djellal', ar: 'أولاد جلال', lat: 34.4333, lng: 5.0667 },
+            { code: '52', fr: 'Béni Abbès', ar: 'بني عباس', lat: 30.1322, lng: -2.1667 },
+            { code: '53', fr: 'In Salah', ar: 'عين صالح', lat: 27.1935, lng: 2.4607 },
+            { code: '54', fr: 'In Guezzam', ar: 'عين قزام', lat: 19.5667, lng: 5.7667 },
+            { code: '55', fr: 'Touggourt', ar: 'تقرت', lat: 33.1053, lng: 6.0580 },
+            { code: '56', fr: 'Djanet', ar: 'جانت', lat: 24.5542, lng: 9.4844 },
+            { code: '57', fr: "El M'Ghair", ar: 'المغير', lat: 33.9500, lng: 5.9242 },
+            { code: '58', fr: 'El Meniaa', ar: 'المنيعة', lat: 30.5792, lng: 2.8792 },
+            { code: '59', fr: 'Aflou', ar: 'أفلو', lat: 34.1128, lng: 2.1022 },
+            { code: '60', fr: 'Barika', ar: 'بريكة', lat: 35.3890, lng: 5.3658 },
+            { code: '61', fr: 'Ksar Chellala', ar: 'قصر الشلالة', lat: 35.2122, lng: 2.3189 },
+            { code: '62', fr: 'Messaad', ar: 'مسعد', lat: 34.1543, lng: 3.5031 },
+            { code: '63', fr: 'Aïn Oussara', ar: 'عين وسارة', lat: 35.4514, lng: 2.9044 },
+            { code: '64', fr: 'Boussaâda', ar: 'بوسعادة', lat: 35.2092, lng: 4.1786 },
+            { code: '65', fr: 'El Abiodh Sidi Cheikh', ar: 'الأبيض سيدي الشيخ', lat: 32.8930, lng: 0.5484 },
+            { code: '66', fr: 'El Kantara', ar: 'القنطرة', lat: 35.2244, lng: 5.7064 },
+            { code: '67', fr: 'Bir El Ater', ar: 'بئر العاتر', lat: 34.7449, lng: 8.0602 },
+            { code: '68', fr: 'Ksar El Boukhari', ar: 'قصر البخاري', lat: 35.8889, lng: 2.7491 },
+            { code: '69', fr: 'El Aricha', ar: 'العريشة', lat: 34.2225, lng: -1.2536 }
+        ];
+
+        const I18N = {
+            fr: {
+                navHome: 'Accueil',
+                navSearch: 'Rechercher (69 Wilayas)',
+                navSearchShort: 'Trajets (69)',
+                navBookings: 'Mes Réservations',
+                navBookingsShort: 'Réservations',
+                navDriverSpace: 'Espace Conducteur',
+                navAdmin: 'Contrôle Admin',
+                navAdminShort: 'Admin',
+                navTerms: 'CGU & Clause',
+                navTermsShort: 'CGU',
+                sosBtnShort: 'SOS Alerte',
+                liveGpsBtnShort: 'GPS Direct',
+                whatsappBtnShort: 'WhatsApp',
+                whatsappSupportLabel: 'Service Client WhatsApp',
+                guestBadge: 'Invité',
+                authNavBtn: "S'inscrire",
+                publishBtn: 'Publier un trajet',
+                allWilayasOpt: 'Toutes les wilayas (01 à 69)',
+                seatAvailable: 'place libre',
+                seatsAvailable: 'places libres',
+                stopsPrefix: 'Arrêts :',
+                verifiedBadge: 'Dossier Vérifié',
+                acBadge: 'Climatisé',
+                womenBadge: 'Femmes / Famille',
+                perSeat: 'par place',
+                fullLabel: 'Complet',
+                reserveBtn: 'Réserver',
+                toastAuthRequiredForBooking: 'Inscrivez-vous en 30 secondes pour réserver votre place.',
+                toastAuthRequiredForPublish: 'Créez un compte Conducteur pour publier un trajet.',
+                noBookingsTitle: 'Aucune réservation active',
+                noBookingsSub: 'Explorez les trajets disponibles sur les 69 wilayas d’Algérie.',
+                findRideBtn: 'Rechercher un trajet',
+                confirmedBadge: 'Confirmé',
+                trackGpsBtn: 'GPS Direct',
+                ratedDoneBadge: 'Évalué',
+                rateDriverBtn: 'Évaluer le chauffeur',
+                cancelBookingBtn: 'Annuler',
+                ratePassengerBtn: 'Évaluer le passager',
+                rateDriverModalTitle: 'Évaluer le Chauffeur',
+                ratePassengerModalTitle: 'Évaluer le Passager',
+                toastRatingSaved: 'Merci ! Votre évaluation a été enregistrée.',
+                toastCommissionSettleDone: 'Demande de règlement de commission (12%) enregistrée.',
+                toastSosTriggered: 'ALERTE SOS TRANSMISE à la cellule sécurité Butterfly Express Algérie !',
+                adminApproveBtn: 'Approuver le dossier',
+                adminRejectBtn: 'Refuser / Bloquer',
+                adminSettingsHeading: 'Paramètres & Coordonnées du Service Client',
+                adminSettingsSub: "Modifiez le numéro WhatsApp d'assistance et le code d'accès administrateur en temps réel.",
+                adminWhatsappLabel: 'Numéro WhatsApp Service Client (DZ) *',
+                adminNewCodeLabel: "Code d'accès Admin (Optionnel)",
+                adminSaveSettingsBtn: 'Enregistrer les coordonnées',
+                adminLogoutBtn: 'Verrouiller / Déconnexion',
+                cancelBtn: 'Annuler'
+            },
+            ar: {
+                navHome: 'الرئيسية',
+                navSearch: 'بحث (69 ولاية)',
+                navSearchShort: 'الرحلات (69)',
+                navBookings: 'حجوزاتي',
+                navBookingsShort: 'حجوزاتي',
+                navDriverSpace: 'فضاء السائق',
+                navAdmin: 'مراقبة الإدارة',
+                navAdminShort: 'الإدارة',
+                navTerms: 'شروط الاستخدام',
+                navTermsShort: 'الشروط',
+                sosBtnShort: 'طوارئ SOS',
+                liveGpsBtnShort: 'تتبع GPS',
+                whatsappBtnShort: 'واتساب',
+                whatsappSupportLabel: 'خدمة الزبائن واتساب',
+                guestBadge: 'زائر',
+                authNavBtn: 'تسجيل',
+                publishBtn: 'نشر رحلة',
+                allWilayasOpt: 'جميع الولايات (01 إلى 69)',
+                seatAvailable: 'مقعد متاح',
+                seatsAvailable: 'مقاعد متاحة',
+                stopsPrefix: 'التوقفات :',
+                verifiedBadge: 'ملف موثق',
+                acBadge: 'مكيف',
+                womenBadge: 'نساء / عائلات',
+                perSeat: 'للمقعد',
+                fullLabel: 'مكتمل',
+                reserveBtn: 'احجز الآن',
+                toastAuthRequiredForBooking: 'يرجى التسجيل لإتمام حجز مقعدك.',
+                toastAuthRequiredForPublish: 'يرجى فتح حساب سائق لنشر رحلة.',
+                noBookingsTitle: 'لا توجد حجوزات حالياً',
+                noBookingsSub: 'ابحث عن رحلة متوفرة عبر الولايات الـ 69.',
+                findRideBtn: 'البحث عن رحلة',
+                confirmedBadge: 'مؤكد',
+                trackGpsBtn: 'تتبع GPS',
+                ratedDoneBadge: 'تم التقييم',
+                rateDriverBtn: 'تقييم السائق',
+                cancelBookingBtn: 'إلغاء',
+                ratePassengerBtn: 'تقييم المسافر',
+                rateDriverModalTitle: 'تقييم السائق',
+                ratePassengerModalTitle: 'تقييم المسافر',
+                toastRatingSaved: 'شكراً لك ! تم تسجيل تقييمك بنجاح.',
+                toastCommissionSettleDone: 'تم تسجيل طلب تسوية العمولة (12%).',
+                toastSosTriggered: 'تم إرسال نداء الطوارئ SOS إلى خلية الأمان !',
+                adminApproveBtn: 'اعتماد الملف',
+                adminRejectBtn: 'رفض / حظر',
+                adminSettingsHeading: 'إعدادات وبيانات خدمة الزبائن',
+                adminSettingsSub: 'تعديل رقم واتساب خدمة الزبائن ورمز دخول الإدارة مباشرة.',
+                adminWhatsappLabel: 'رقم واتساب خدمة الزبائن (الجزائر) *',
+                adminNewCodeLabel: 'رمز دخول الإدارة (اختياري)',
+                adminSaveSettingsBtn: 'حفظ البيانات الجديدة',
+                adminLogoutBtn: 'قفل / خروج الإدارة',
+                cancelBtn: 'إلغاء'
+            }
+        };
+
+        // =========================================================
+        // ÉTAT GLOBAL, DONNÉES DE DÉPART & FONCTIONS CORE
+        // =========================================================
+        let currentLang = 'fr';
+        let currentTab = 'welcome';
+        let currentUser = null;
+        let isGuestMode = false;
+        let pendingBookRideId = null;
+        let pendingPublishIntent = false;
+        let selectedRideForBooking = null;
+        let currentStopInputs = ['Station Bouira'];
+        let currentRatingContext = { targetType: 'driver', targetId: null, stars: 5 };
+
+        const todayObj = new Date();
+        const todayStr = todayObj.toISOString().split('T')[0];
+        const tomorrowObj = new Date(todayObj.getTime() + 86400000);
+        const tomorrowStr = tomorrowObj.toISOString().split('T')[0];
+
+        let rides = [
+            {
+                id: 'r-101',
+                fromCode: '16',
+                toCode: '31',
+                pickup: 'Gare Routière Caroubier, Alger',
+                dropoff: 'Place du 1er Novembre, Oran',
+                stops: ['Blida', 'Chlef', 'Relizane'],
+                date: todayStr,
+                time: '07:30',
+                price: 1800,
+                seatsLeft: 3,
+                totalSeats: 4,
+                comfortTier: 'confort',
+                driver: {
+                    name: 'Karim Benali',
+                    initials: 'KB',
+                    rating: 4.9,
+                    trips: 48,
+                    car: 'Hyundai Tucson 2023 (Gris)',
+                    phone: '0550 44 21 10',
+                    verified: true,
+                    womenOnly: false,
+                    ac: true
+                }
+            },
+            {
+                id: 'r-102',
+                fromCode: '16',
+                toCode: '25',
+                pickup: 'Bab Ezzouar (Université USTHB), Alger',
+                dropoff: 'Brèche / Centre-ville, Constantine',
+                stops: ['Bouira', 'Bordj Bou Arréridj', 'Sétif'],
+                date: todayStr,
+                time: '08:15',
+                price: 1700,
+                seatsLeft: 2,
+                totalSeats: 4,
+                comfortTier: 'luxe',
+                driver: {
+                    name: 'Samira Haddad',
+                    initials: 'SH',
+                    rating: 5.0,
+                    trips: 32,
+                    car: 'Peugeot 3008 GT 2022 (Blanc)',
+                    phone: '0661 88 19 04',
+                    verified: true,
+                    womenOnly: true,
+                    ac: true
+                }
+            },
+            {
+                id: 'r-103',
+                fromCode: '16',
+                toCode: '06',
+                pickup: 'Tafourah, Alger Centre',
+                dropoff: 'Gare Routière de Béjaïa',
+                stops: ['Boumerdès', 'Tizi Ouzou', 'Akbou'],
+                date: tomorrowStr,
+                time: '09:00',
+                price: 1100,
+                seatsLeft: 3,
+                totalSeats: 4,
+                comfortTier: 'semi-confort',
+                driver: {
+                    name: 'Sofiane Meziane',
+                    initials: 'SM',
+                    rating: 4.8,
+                    trips: 61,
+                    car: 'Dacia Sandero Stepway 2022 (Noir)',
+                    phone: '0770 32 15 98',
+                    verified: true,
+                    womenOnly: false,
+                    ac: true
+                }
+            },
+            {
+                id: 'r-104',
+                fromCode: '31',
+                toCode: '13',
+                pickup: 'Usto / Bir El Djir, Oran',
+                dropoff: 'Boulevard Khemisti, Tlemcen',
+                stops: ['Aïn Témouchent'],
+                date: tomorrowStr,
+                time: '10:30',
+                price: 900,
+                seatsLeft: 4,
+                totalSeats: 4,
+                comfortTier: 'confort',
+                driver: {
+                    name: 'Mehdi Zerrouki',
+                    initials: 'MZ',
+                    rating: 4.7,
+                    trips: 19,
+                    car: 'Renault Symbol 2021 (Gris)',
+                    phone: '0552 90 11 73',
+                    verified: true,
+                    womenOnly: false,
+                    ac: true
+                }
+            }
+        ];
+
+        let bookings = [];
+
+        let registeredAccounts = [
+            {
+                id: 'usr-demo-1',
+                name: 'Karim Benali',
+                phone: '0550 44 21 10',
+                wilaya: '16',
+                role: 'driver',
+                nin: '109850160048219012',
+                car: 'Hyundai Tucson 2023 (Gris)',
+                plate: '04512-123-16',
+                comfortTier: 'confort',
+                docsSummary: ['CNIBE', 'Permis Recto/Verso', 'Carte Grise', 'Assurance', '4 Photos véhicule'],
+                status: 'approved',
+                rejectReason: '',
+                submittedAt: 'Hier'
+            },
+            {
+                id: 'usr-demo-2',
+                name: 'Walid Mansouri',
+                phone: '0662 19 48 30',
+                wilaya: '25',
+                role: 'driver',
+                nin: '109910250087123456',
+                car: 'Seat Ibiza FR 2022 (Rouge)',
+                plate: '08921-122-25',
+                comfortTier: 'confort',
+                docsSummary: ['CNIBE', 'Permis Recto/Verso', 'Carte Grise', 'Assurance', '4 Photos véhicule'],
+                status: 'pending',
+                rejectReason: '',
+                submittedAt: "Aujourd'hui, 14:20"
+            },
+            {
+                id: 'usr-demo-3',
+                name: 'Meriem Bouzid',
+                phone: '0771 54 09 12',
+                wilaya: '31',
+                role: 'passenger',
+                nin: '209960310012987654',
+                car: '',
+                plate: '',
+                comfortTier: 'confort',
+                docsSummary: ['CNIBE Biométrique', 'Téléphone +213'],
+                status: 'pending',
+                rejectReason: '',
+                submittedAt: "Aujourd'hui, 16:05"
+            }
+        ];
+
+        let simulatedPassengersForDriver = [
+            {
+                id: 'pax-1',
+                name: 'Amine Khelifi',
+                routeFrom: '16',
+                routeTo: '31',
+                seats: 2,
+                amountPaid: 3600,
+                rated: false,
+                ratingGiven: 0
+            },
+            {
+                id: 'pax-2',
+                name: 'Nadia Cherif',
+                routeFrom: '16',
+                routeTo: '25',
+                seats: 1,
+                amountPaid: 1700,
+                rated: false,
+                ratingGiven: 0
+            }
+        ];
+
+        function t(key) {
+            return (I18N[currentLang] && I18N[currentLang][key]) || (I18N.fr && I18N.fr[key]) || key;
+        }
+
+        function getWilayaName(code) {
+            const w = WILAYAS.find(item => item.code === code);
+            if (!w) return code;
+            return currentLang === 'ar' ? w.ar : w.fr;
+        }
+
+        function formatWilayaLabel(code) {
+            const w = WILAYAS.find(item => item.code === code);
+            if (!w) return code;
+            return `${w.code} - ${currentLang === 'ar' ? w.ar : w.fr}`;
+        }
+
+        function formatPriceDZD(amount) {
+            return `${Number(amount || 0).toLocaleString('fr-FR')} DZD`;
+        }
+
+        function formatDateReadable(dateStr) {
+            if (!dateStr) return '';
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return dateStr;
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        function populateWilayaSelects() {
+            const allSelects = document.querySelectorAll('.wilaya-select');
+            const noAllSelects = document.querySelectorAll('.wilaya-select-no-all');
+
+            allSelects.forEach(sel => {
+                const prev = sel.value;
+                sel.innerHTML = `<option value="">${t('allWilayasOpt')}</option>` +
+                    WILAYAS.map(w => `<option value="${w.code}">${w.code} - ${currentLang === 'ar' ? w.ar : w.fr}</option>`).join('');
+                if (prev) sel.value = prev;
+            });
+
+            noAllSelects.forEach(sel => {
+                const prev = sel.value || '16';
+                sel.innerHTML = WILAYAS.map(w => `<option value="${w.code}">${w.code} - ${currentLang === 'ar' ? w.ar : w.fr}</option>`).join('');
+                sel.value = prev;
+            });
+        }
+
+        function applyTranslations() {
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            const langLabel = document.getElementById('lang-toggle-label');
+            if (langLabel) langLabel.textContent = currentLang === 'ar' ? 'Français' : 'العربية';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (I18N[currentLang] && I18N[currentLang][key]) {
+                    el.textContent = I18N[currentLang][key];
+                }
+            });
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'fr' ? 'ar' : 'fr';
+            populateWilayaSelects();
+            applyTranslations();
+            updateAuthUI();
+            renderRides();
+            renderBookings();
+            renderDriverSpace();
+            renderAdminDashboard();
+            renderTermsContent();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function switchTab(tabName) {
+            currentTab = tabName;
+            const sections = ['welcome', 'search', 'bookings', 'driver-space', 'admin'];
+            sections.forEach(sec => {
+                const el = document.getElementById(`tab-${sec}`);
+                if (el) el.classList.toggle('hidden', sec !== tabName);
+
+                const navBtn = document.getElementById(`nav-${sec}`);
+                if (navBtn) {
+                    if (sec === tabName) {
+                        navBtn.className = 'px-3.5 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all bg-white text-dz-green shadow-sm';
+                    } else {
+                        navBtn.className = 'px-3.5 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+                    }
+                }
+
+                const mobBtn = document.getElementById(`mobile-nav-${sec}`);
+                if (mobBtn) {
+                    if (sec === tabName) {
+                        mobBtn.className = 'flex-1 py-2 px-2 rounded-lg text-xs font-bold text-center bg-dz-greenLight text-dz-green whitespace-nowrap';
+                    } else {
+                        mobBtn.className = 'flex-1 py-2 px-2 rounded-lg text-xs font-semibold text-center text-slate-600 whitespace-nowrap';
+                    }
+                }
+            });
+
+            if (tabName === 'search') renderRides();
+            if (tabName === 'bookings') renderBookings();
+            if (tabName === 'driver-space') renderDriverSpace();
+            if (tabName === 'admin') renderAdminDashboard();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function enterAsGuest() {
+            isGuestMode = true;
+            updateAuthUI();
+            switchTab('search');
+        }
+
+        function openAuthModal(subTab = 'register', defaultRole = 'passenger') {
+            switchAuthSubTab(subTab);
+            if (subTab === 'register') {
+                selectAuthRole(defaultRole);
+            }
+            document.getElementById('auth-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function switchAuthSubTab(subTab) {
+            const regForm = document.getElementById('register-form');
+            const logForm = document.getElementById('login-form');
+            const regTabBtn = document.getElementById('auth-tab-register');
+            const logTabBtn = document.getElementById('auth-tab-login');
+
+            if (subTab === 'login') {
+                regForm.classList.add('hidden');
+                logForm.classList.remove('hidden');
+                logTabBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-dz-greenLight text-dz-green';
+                regTabBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100';
+            } else {
+                logForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                regTabBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-dz-greenLight text-dz-green';
+                logTabBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100';
+            }
+        }
+
+        let adminFilterStatus = 'all';
+        let isAdminUnlocked = false;
+        let ADMIN_SECRET_CODE = '2026';
+        let SUPPORT_WHATSAPP_RAW = '213553912147';
+        let SUPPORT_WHATSAPP_DISPLAY = '0553 91 21 47';
+        let COMPANY_BARIDIMOB_RIP = '00799999004123456789';
+        let dualGpsTimer = null;
+        let driverCommissionSettled = false;
+
+        const STORAGE_KEYS = {
+            RIDES: 'fitriki_rides_v1',
+            BOOKINGS: 'fitriki_bookings_v1',
+            ACCOUNTS: 'fitriki_accounts_v1',
+            USER: 'fitriki_current_user_v1',
+            SETTINGS: 'fitriki_settings_v1'
+        };
+
+        function saveAppState() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.RIDES, JSON.stringify(rides));
+                localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(bookings));
+                localStorage.setItem(STORAGE_KEYS.ACCOUNTS, JSON.stringify(registeredAccounts));
+                if (currentUser) {
+                    localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(currentUser));
+                } else {
+                    localStorage.removeItem(STORAGE_KEYS.USER);
+                }
+                localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify({
+                    whatsappRaw: SUPPORT_WHATSAPP_RAW,
+                    whatsappDisplay: SUPPORT_WHATSAPP_DISPLAY,
+                    baridiMobRip: COMPANY_BARIDIMOB_RIP,
+                    adminCode: ADMIN_SECRET_CODE
+                }));
+            } catch (e) {
+                console.warn('Sauvegarde locale indisponible', e);
+            }
+        }
+
+        function loadAppState() {
+            try {
+                const sRides = localStorage.getItem(STORAGE_KEYS.RIDES);
+                const sBookings = localStorage.getItem(STORAGE_KEYS.BOOKINGS);
+                const sAccounts = localStorage.getItem(STORAGE_KEYS.ACCOUNTS);
+                const sUser = localStorage.getItem(STORAGE_KEYS.USER);
+                const sSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+
+                if (sRides) rides = JSON.parse(sRides);
+                if (sBookings) bookings = JSON.parse(sBookings);
+                if (sAccounts) registeredAccounts = JSON.parse(sAccounts);
+                if (sUser) currentUser = JSON.parse(sUser);
+                if (sSettings) {
+                    const parsed = JSON.parse(sSettings);
+                    if (parsed.whatsappRaw) SUPPORT_WHATSAPP_RAW = parsed.whatsappRaw;
+                    if (parsed.whatsappDisplay) SUPPORT_WHATSAPP_DISPLAY = parsed.whatsappDisplay;
+                    if (parsed.baridiMobRip) COMPANY_BARIDIMOB_RIP = parsed.baridiMobRip;
+                    if (parsed.adminCode) ADMIN_SECRET_CODE = parsed.adminCode;
+                }
+            } catch (e) {
+                console.warn('Chargement local ignoré', e);
+            }
+        }
+
+        function applySupportSettingsToUI() {
+            const waText = encodeURIComponent("Bonjour Butterfly Express Algérie (FiTriki), j'ai besoin d'assistance.");
+            const waUrl = `https://wa.me/${SUPPORT_WHATSAPP_RAW}?text=${waText}`;
+
+            const headerLink = document.getElementById('header-whatsapp-link');
+            const floatLink = document.getElementById('floating-whatsapp-link');
+            const footerLink = document.getElementById('footer-whatsapp-link');
+            const floatNum = document.getElementById('floating-whatsapp-number');
+            const footerNum = document.getElementById('footer-whatsapp-number');
+            const adminInput = document.getElementById('admin-setting-whatsapp');
+            const adminRipInput = document.getElementById('admin-setting-rip');
+            const commRipDisp = document.getElementById('comm-rip-display');
+
+            if (headerLink) {
+                headerLink.href = waUrl;
+                headerLink.title = `Contacter le service client sur WhatsApp : ${SUPPORT_WHATSAPP_DISPLAY}`;
+            }
+            if (floatLink) floatLink.href = waUrl;
+            if (footerLink) footerLink.href = waUrl;
+            if (floatNum) floatNum.textContent = SUPPORT_WHATSAPP_DISPLAY;
+            if (footerNum) footerNum.textContent = SUPPORT_WHATSAPP_DISPLAY;
+            if (adminInput && !adminInput.value) adminInput.value = SUPPORT_WHATSAPP_DISPLAY;
+            if (adminRipInput && !adminRipInput.value) adminRipInput.value = COMPANY_BARIDIMOB_RIP;
+            if (commRipDisp) commRipDisp.textContent = COMPANY_BARIDIMOB_RIP;
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const bg = type === 'error' ? 'bg-dz-red text-white' : (type === 'warning' ? 'bg-amber-600 text-white' : 'bg-slate-900 text-white');
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs font-bold flex items-center justify-between gap-3 ${bg}`;
+            toast.innerHTML = `<span>${message}</span><button onclick="this.parentElement.remove()" class="opacity-75 hover:opacity-100">✕</button>`;
+            container.appendChild(toast);
+            setTimeout(() => { if (toast.parentElement) toast.remove(); }, 4500);
+        }
+
+        // =========================================================
+        // CONTRÔLE ADMINISTRATEUR & PARAMÈTRES SERVICE CLIENT
+        // =========================================================
+        function openAdminGate() {
+            if (isAdminUnlocked) {
+                switchTab('admin');
+                return;
+            }
+            const codeInput = document.getElementById('admin-access-code');
+            if (codeInput) codeInput.value = '';
+            document.getElementById('admin-gate-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => { if (codeInput) codeInput.focus(); }, 100);
+        }
+
+        function closeAdminGate() {
+            document.getElementById('admin-gate-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function logoutAdmin() {
+            isAdminUnlocked = false;
+            switchTab('welcome');
+            showToast(currentLang === 'ar'
+                ? 'تم قفل جلسة الإدارة بنجاح.'
+                : 'Session Administrateur verrouillée et déconnectée.');
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const entered = (document.getElementById('admin-access-code').value || '').trim();
+            if (entered === ADMIN_SECRET_CODE) {
+                isAdminUnlocked = true;
+                closeAdminGate();
+                switchTab('admin');
+                showToast(currentLang === 'ar' ? 'تم فتح لوحة تحكم الإدارة بنجاح.' : 'Accès Administrateur Butterfly Express déverrouillé.');
+            } else {
+                showToast(currentLang === 'ar' ? 'رمز الإدارة غير صحيح (الرمز التجريبي: 2026).' : 'Code administrateur incorrect (Code démo : 2026).', 'error');
+            }
+        }
+
+        function saveAdminSettings(e) {
+            e.preventDefault();
+            const phoneInput = (document.getElementById('admin-setting-whatsapp').value || '').trim();
+            const ripInput = (document.getElementById('admin-setting-rip').value || '').trim();
+            const newCodeInput = (document.getElementById('admin-setting-code').value || '').trim();
+
+            if (!phoneInput) return;
+
+            const digitsOnly = phoneInput.replace(/\D/g, '');
+            if (digitsOnly.length < 9) {
+                showToast(currentLang === 'ar' ? 'يرجى إدخال رقم هاتف صحيح.' : 'Veuillez saisir un numéro WhatsApp valide.', 'error');
+                return;
+            }
+
+            let rawIntl = digitsOnly;
+            if (rawIntl.startsWith('0')) {
+                rawIntl = '213' + rawIntl.substring(1);
+            } else if (!rawIntl.startsWith('213')) {
+                rawIntl = '213' + rawIntl;
+            }
+
+            SUPPORT_WHATSAPP_RAW = rawIntl;
+            SUPPORT_WHATSAPP_DISPLAY = phoneInput;
+
+            if (ripInput.length >= 10) {
+                COMPANY_BARIDIMOB_RIP = ripInput;
+            }
+
+            if (newCodeInput.length >= 4) {
+                ADMIN_SECRET_CODE = newCodeInput;
+                document.getElementById('admin-setting-code').value = '';
+            }
+
+            applySupportSettingsToUI();
+            saveAppState();
+            showToast(currentLang === 'ar'
+                ? 'تم تحديث بيانات خدمة الزبائن و RIP بنجاح.'
+                : `Coordonnées & RIP mis à jour ! WhatsApp : ${SUPPORT_WHATSAPP_DISPLAY}`);
+        }
+
+        function updateAdminBadges() {
+            const pendingCount = registeredAccounts.filter(a => a.status === 'pending').length;
+            const approvedCount = registeredAccounts.filter(a => a.status === 'approved').length;
+            const rejectedCount = registeredAccounts.filter(a => a.status === 'rejected').length;
+
+            const b1 = document.getElementById('admin-pending-badge');
+            const b2 = document.getElementById('mobile-admin-badge');
+            const cP = document.getElementById('admin-count-pending');
+            const cA = document.getElementById('admin-count-approved');
+            const cR = document.getElementById('admin-count-rejected');
+
+            if (b1) b1.textContent = pendingCount;
+            if (b2) b2.textContent = pendingCount;
+            if (cP) cP.textContent = pendingCount;
+            if (cA) cA.textContent = approvedCount;
+            if (cR) cR.textContent = rejectedCount;
+        }
+
+        function setAdminFilter(status) {
+            adminFilterStatus = status;
+            ['all', 'pending', 'approved', 'rejected'].forEach(st => {
+                const btn = document.getElementById(`admin-filter-${st}`);
+                if (!btn) return;
+                btn.className = st === status
+                    ? 'px-3.5 py-2 rounded-xl font-bold bg-indigo-600 text-white'
+                    : 'px-3.5 py-2 rounded-xl font-semibold text-slate-600 hover:bg-slate-100';
+            });
+            renderAdminDashboard();
+        }
+
+        function renderAdminDashboard() {
+            updateAdminBadges();
+            const waField = document.getElementById('admin-setting-whatsapp');
+            const ripField = document.getElementById('admin-setting-rip');
+            if (waField) waField.value = SUPPORT_WHATSAPP_DISPLAY;
+            if (ripField) ripField.value = COMPANY_BARIDIMOB_RIP;
+
+            const container = document.getElementById('admin-users-list');
+            if (!container) return;
+
+            const list = registeredAccounts.filter(acc => adminFilterStatus === 'all' || acc.status === adminFilterStatus);
+            if (list.length === 0) {
+                container.innerHTML = `<div class="p-8 text-center text-xs text-slate-500 bg-slate-50 rounded-2xl border border-slate-200">Aucun dossier dans cette catégorie.</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(acc => {
+                const statusBadge = acc.status === 'approved'
+                    ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-extrabold text-[11px]">✓ Validé</span>`
+                    : (acc.status === 'rejected'
+                        ? `<span class="px-2.5 py-1 rounded-lg bg-red-50 text-dz-red font-extrabold text-[11px]">✕ Refusé</span>`
+                        : `<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 font-extrabold text-[11px]">⏳ En attente</span>`);
+
+                const roleBadge = acc.role === 'driver'
+                    ? `<span class="px-2 py-0.5 rounded bg-dz-greenLight text-dz-green font-bold text-[11px]">Conducteur</span>`
+                    : `<span class="px-2 py-0.5 rounded bg-sky-50 text-sky-800 font-bold text-[11px]">Voyageur</span>`;
+
+                return `
+                    <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-display font-bold text-base text-slate-900">${acc.name}</span>
+                                ${roleBadge}
+                                ${statusBadge}
+                                <span class="text-[11px] text-slate-400">• ${acc.submittedAt || ''}</span>
+                            </div>
+                            <div class="text-xs text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
+                                <span>Tél : <strong class="ltr-num text-slate-900">${acc.phone}</strong></span>
+                                <span>Wilaya : <strong>${formatWilayaLabel(acc.wilaya)}</strong></span>
+                                <span>NIN : <strong class="ltr-num font-mono text-slate-900">${acc.nin}</strong></span>
+                                ${acc.car ? `<span>Véhicule : <strong>${acc.car}</strong> (<span class="ltr-num">${acc.plate || ''}</span>)</span>` : ''}
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                ${(acc.docsSummary || []).map(doc => `<span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-semibold text-slate-700">📄 ${doc}</span>`).join('')}
+                            </div>
+                            ${acc.rejectReason ? `<p class="text-xs font-bold text-dz-red pt-1">Motif : ${acc.rejectReason}</p>` : ''}
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button onclick="approveAccount('${acc.id}')" class="px-4 py-2 rounded-xl bg-dz-green hover:bg-dz-greenHover text-white text-xs font-extrabold transition-all">${t('adminApproveBtn')}</button>
+                            <button onclick="rejectAccount('${acc.id}')" class="px-4 py-2 rounded-xl bg-white hover:bg-red-50 text-dz-red border border-red-200 text-xs font-extrabold transition-all">${t('adminRejectBtn')}</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function approveAccount(accId) {
+            const acc = registeredAccounts.find(a => a.id === accId);
+            if (!acc) return;
+            acc.status = 'approved';
+            acc.rejectReason = '';
+            if (currentUser && currentUser.id === acc.id) {
+                currentUser.status = 'approved';
+            }
+            saveAppState();
+            renderAdminDashboard();
+            showToast(`Dossier de ${acc.name} approuvé avec succès.`);
+        }
+
+        function rejectAccount(accId) {
+            const acc = registeredAccounts.find(a => a.id === accId);
+            if (!acc) return;
+            acc.status = 'rejected';
+            acc.rejectReason = 'Document illisible ou expiré — Merci de téléverser des pièces valides.';
+            if (currentUser && currentUser.id === acc.id) {
+                currentUser.status = 'rejected';
+            }
+            saveAppState();
+            renderAdminDashboard();
+            showToast(`Dossier de ${acc.name} refusé / bloqué.`, 'warning');
+        }
+
+        // =========================================================
+        // INSCRIPTION, CONNEXION & GESTION DU PROFIL
+        // =========================================================
+        function selectAuthRole(role) {
+            document.getElementById('reg-role').value = role;
+            const pCard = document.getElementById('role-card-passenger');
+            const dCard = document.getElementById('role-card-driver');
+            const extra = document.getElementById('driver-extra-fields');
+
+            if (role === 'driver') {
+                dCard.className = 'text-start p-4 rounded-2xl border-2 border-dz-green bg-dz-greenLight/50 transition-all relative';
+                pCard.className = 'text-start p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition-all relative';
+                extra.classList.remove('hidden');
+            } else {
+                pCard.className = 'text-start p-4 rounded-2xl border-2 border-dz-green bg-dz-greenLight/50 transition-all relative';
+                dCard.className = 'text-start p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition-all relative';
+                extra.classList.add('hidden');
+            }
+        }
+
+        function handleFilePreview(input, badgeId) {
+            const badge = document.getElementById(badgeId);
+            if (badge && input.files && input.files[0]) {
+                badge.textContent = `✓ Fichier joint : ${input.files[0].name}`;
+                badge.classList.remove('hidden');
+            }
+        }
+
+        function handleCarImagePreview(input, imgId) {
+            const img = document.getElementById(imgId);
+            if (img && input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    img.src = ev.target.result;
+                    img.classList.remove('hidden');
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function handleRegisterSubmit(e) {
+            e.preventDefault();
+            const role = document.getElementById('reg-role').value;
+            const name = document.getElementById('reg-name').value.trim();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const wilaya = document.getElementById('reg-wilaya').value;
+            const nin = document.getElementById('reg-nin').value.trim();
+
+            if (role === 'driver') {
+                const commAccepted = document.getElementById('driver-commission-accept').checked;
+                if (!commAccepted) {
+                    showToast('Veuillez accepter la commission de 12% pour ouvrir un compte conducteur.', 'error');
+                    return;
+                }
+            }
+
+            const initials = name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2) || 'DZ';
+            const car = role === 'driver' ? (document.getElementById('reg-car').value.trim() || 'Véhicule déclaré') : '';
+            const plate = role === 'driver' ? (document.getElementById('reg-plate').value.trim() || '00000-123-16') : '';
+
+            const newAccount = {
+                id: 'usr-' + Date.now(),
+                name,
+                initials,
+                phone,
+                wilaya,
+                role,
+                nin,
+                car,
+                plate,
+                comfortTier: document.getElementById('reg-comfort-tier').value || 'confort',
+                docsSummary: role === 'driver'
+                    ? ['CNIBE', 'Permis Recto/Verso', 'Carte Grise', 'Assurance', '4 Photos véhicule']
+                    : ['CNIBE Biométrique', 'Téléphone +213'],
+                status: 'pending',
+                rejectReason: '',
+                submittedAt: "À l'instant"
+            };
+
+            registeredAccounts.unshift(newAccount);
+            currentUser = newAccount;
+            isGuestMode = false;
+
+            saveAppState();
+            updateAuthUI();
+            updateAdminBadges();
+            closeAuthModal();
+
+            showToast(role === 'driver'
+                ? 'Compte conducteur créé ! Dossier transmis au Contrôle Admin pour validation.'
+                : 'Bienvenue sur FiTriki ! Votre compte voyageur est actif.');
+
+            if (pendingBookRideId) {
+                const rId = pendingBookRideId;
+                pendingBookRideId = null;
+                openBookModal(rId);
+            } else if (pendingPublishIntent) {
+                pendingPublishIntent = false;
+                handlePublishClick();
+            } else {
+                switchTab('search');
+            }
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const phone = document.getElementById('login-phone').value.trim();
+            const found = registeredAccounts.find(a => a.phone.replace(/\s+/g, '') === phone.replace(/\s+/g, ''));
+
+            if (found) {
+                currentUser = {
+                    ...found,
+                    initials: found.initials || found.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2)
+                };
+            } else {
+                currentUser = {
+                    id: 'usr-' + Date.now(),
+                    name: 'Membre FiTriki',
+                    initials: 'FT',
+                    phone: phone || '0550 00 00 00',
+                    wilaya: '16',
+                    role: 'passenger',
+                    status: 'approved'
+                };
+            }
+
+            isGuestMode = false;
+            saveAppState();
+            updateAuthUI();
+            closeAuthModal();
+            showToast(`Ravi de vous revoir, ${currentUser.name} !`);
+            switchTab('search');
+        }
+
+        function updateAuthUI() {
+            const authBtn = document.getElementById('btn-open-auth');
+            const profilePill = document.getElementById('user-profile-pill');
+            const guestPill = document.getElementById('guest-pill');
+            const guestBanner = document.getElementById('guest-search-banner');
+            const sosBtn = document.getElementById('header-sos-btn');
+            const gpsBtn = document.getElementById('header-gps-btn');
+            const navDriver = document.getElementById('nav-driver-space');
+            const dropDriver = document.getElementById('dropdown-driver-wallet-btn');
+
+            if (currentUser) {
+                if (authBtn) authBtn.classList.add('hidden');
+                if (profilePill) profilePill.classList.remove('hidden');
+                if (guestPill) guestPill.classList.add('hidden');
+                if (guestBanner) guestBanner.classList.add('hidden');
+                if (sosBtn) sosBtn.classList.remove('hidden');
+                if (gpsBtn) gpsBtn.classList.remove('hidden');
+
+                document.getElementById('user-avatar-initials').textContent = currentUser.initials || 'DZ';
+                document.getElementById('user-display-name').textContent = currentUser.name;
+                document.getElementById('dropdown-user-name').textContent = currentUser.name;
+                document.getElementById('dropdown-user-wilaya').textContent = formatWilayaLabel(currentUser.wilaya || '16');
+
+                const isDriver = currentUser.role === 'driver';
+                document.getElementById('user-role-badge').textContent = isDriver
+                    ? (currentLang === 'ar' ? 'سائق' : 'Conducteur')
+                    : (currentLang === 'ar' ? 'مسافر' : 'Voyageur');
+
+                if (navDriver) navDriver.classList.toggle('hidden', !isDriver);
+                if (dropDriver) dropDriver.classList.toggle('hidden', !isDriver);
+            } else {
+                if (authBtn) authBtn.classList.remove('hidden');
+                if (profilePill) profilePill.classList.add('hidden');
+                if (sosBtn) sosBtn.classList.add('hidden');
+                if (gpsBtn) gpsBtn.classList.add('hidden');
+                if (navDriver) navDriver.classList.add('hidden');
+                if (dropDriver) dropDriver.classList.add('hidden');
+
+                if (guestPill) guestPill.classList.toggle('hidden', !isGuestMode);
+                if (guestBanner) guestBanner.classList.toggle('hidden', !isGuestMode);
+            }
+        }
+
+        function toggleUserDropdown() {
+            const dd = document.getElementById('user-dropdown');
+            if (dd) dd.classList.toggle('hidden');
+        }
+
+        function switchUserRole() {
+            if (!currentUser) return;
+            currentUser.role = currentUser.role === 'driver' ? 'passenger' : 'driver';
+            saveAppState();
+            updateAuthUI();
+            toggleUserDropdown();
+            showToast(`Profil basculé vers : ${currentUser.role === 'driver' ? 'Conducteur' : 'Voyageur'}`);
+        }
+
+        function logoutUser() {
+            currentUser = null;
+            isGuestMode = false;
+            saveAppState();
+            updateAuthUI();
+            toggleUserDropdown();
+            switchTab('welcome');
+            showToast('Vous êtes déconnecté.');
+        }
+
+        // =========================================================
+        // RECHERCHE, PUBLICATION & RÉSERVATION DE TRAJETS
+        // =========================================================
+        function handleSearch(e) {
+            if (e) e.preventDefault();
+            renderRides();
+        }
+
+        function swapWilayas() {
+            const fromSel = document.getElementById('search-from');
+            const toSel = document.getElementById('search-to');
+            if (!fromSel || !toSel) return;
+            const tmp = fromSel.value;
+            fromSel.value = toSel.value;
+            toSel.value = tmp;
+            renderRides();
+        }
+
+        function quickRoute(fromCode, toCode) {
+            const fromSel = document.getElementById('search-from');
+            const toSel = document.getElementById('search-to');
+            if (fromSel) fromSel.value = fromCode;
+            if (toSel) toSel.value = toCode;
+            renderRides();
+        }
+
+        function resetFilters() {
+            const fromSel = document.getElementById('search-from');
+            const toSel = document.getElementById('search-to');
+            const womenEl = document.getElementById('filter-women');
+            const acEl = document.getElementById('filter-ac');
+            if (fromSel) fromSel.value = '';
+            if (toSel) toSel.value = '';
+            if (womenEl) womenEl.checked = false;
+            if (acEl) acEl.checked = false;
+            renderRides();
+        }
+
+        function renderRides() {
+            const container = document.getElementById('rides-container');
+            const emptyState = document.getElementById('empty-state');
+            const countLabel = document.getElementById('results-count');
+            if (!container) return;
+
+            const fromCode = document.getElementById('search-from')?.value || '';
+            const toCode = document.getElementById('search-to')?.value || '';
+            const womenOnly = document.getElementById('filter-women')?.checked || false;
+            const acOnly = document.getElementById('filter-ac')?.checked || false;
+            const sortBy = document.getElementById('sort-select')?.value || 'time';
+
+            let filtered = rides.filter(r => {
+                if (fromCode && r.fromCode !== fromCode) return false;
+                if (toCode && r.toCode !== toCode) return false;
+                if (womenOnly && !r.driver.womenOnly) return false;
+                if (acOnly && !r.driver.ac) return false;
+                return true;
+            });
+
+            if (sortBy === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+            else if (sortBy === 'rating') filtered.sort((a, b) => b.driver.rating - a.driver.rating);
+            else filtered.sort((a, b) => a.time.localeCompare(b.time));
+
+            if (countLabel) {
+                countLabel.innerHTML = `<strong class="ltr-num text-slate-900">${filtered.length}</strong> ${currentLang === 'ar' ? 'رحلة متوفرة' : 'trajet(s) disponible(s)'}`;
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
+                return;
+            }
+            if (emptyState) emptyState.classList.add('hidden');
+
+            container.innerHTML = filtered.map(ride => {
+                const isFull = ride.seatsLeft <= 0;
+                const stopsHtml = (ride.stops && ride.stops.length > 0)
+                    ? `<div class="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600">
+                        <span class="font-bold text-slate-700">${t('stopsPrefix')}</span>
+                        ${ride.stops.map(s => `<span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 font-semibold">${s}</span>`).join('')}
+                       </div>`
+                    : '';
+
+                return `
+                    <div class="ride-card bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                        <div class="space-y-3 flex-1">
+                            <div class="flex flex-wrap items-center gap-2 text-xs">
+                                <span class="ltr-num px-2.5 py-1 rounded-lg bg-slate-100 font-bold text-slate-800">${formatDateReadable(ride.date)} • ${ride.time}</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-dz-greenLight text-dz-green font-extrabold">
+                                    <span class="ltr-num">${ride.seatsLeft}</span> ${ride.seatsLeft > 1 ? t('seatsAvailable') : t('seatAvailable')}
+                                </span>
+                                ${ride.driver.verified ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 font-bold">✓ ${t('verifiedBadge')}</span>` : ''}
+                                ${ride.driver.ac ? `<span class="px-2 py-0.5 rounded-lg bg-sky-50 text-sky-700 font-bold">❄ ${t('acBadge')}</span>` : ''}
+                                ${ride.driver.womenOnly ? `<span class="px-2 py-0.5 rounded-lg bg-pink-50 text-pink-700 font-bold">👩 ${t('womenBadge')}</span>` : ''}
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                                <div>
+                                    <span class="font-display font-extrabold text-base sm:text-lg text-slate-900">${formatWilayaLabel(ride.fromCode)}</span>
+                                    <span class="block text-xs text-slate-500">${ride.pickup}</span>
+                                </div>
+                                <i data-lucide="arrow-right" class="w-5 h-5 text-dz-green hidden sm:block shrink-0"></i>
+                                <div>
+                                    <span class="font-display font-extrabold text-base sm:text-lg text-slate-900">${formatWilayaLabel(ride.toCode)}</span>
+                                    <span class="block text-xs text-slate-500">${ride.dropoff}</span>
+                                </div>
+                            </div>
+
+                            ${stopsHtml}
+
+                            <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-3 text-xs text-slate-600">
+                                <span class="w-7 h-7 rounded-lg bg-slate-900 text-white font-bold flex items-center justify-center text-[11px]">${ride.driver.initials}</span>
+                                <span class="font-bold text-slate-900">${ride.driver.name}</span>
+                                <span class="ltr-num text-amber-600 font-extrabold">★ ${ride.driver.rating.toFixed(1)}</span>
+                                <span>• ${ride.driver.car}</span>
+                            </div>
+                        </div>
+
+                        <div class="flex sm:flex-row lg:flex-col items-center lg:items-end justify-between gap-3 border-t lg:border-t-0 pt-3 lg:pt-0 border-slate-100">
+                            <div class="lg:text-end">
+                                <span class="ltr-num font-display font-extrabold text-2xl text-dz-green block">${formatPriceDZD(ride.price)}</span>
+                                <span class="text-[11px] text-slate-400 font-semibold">${t('perSeat')}</span>
+                            </div>
+                            <button onclick="openBookModal('${ride.id}')" ${isFull ? 'disabled' : ''} class="px-5 py-3 rounded-2xl ${isFull ? 'bg-slate-200 text-slate-500 cursor-not-allowed' : 'bg-dz-green hover:bg-dz-greenHover text-white shadow-md shadow-dz-green/20'} text-xs sm:text-sm font-extrabold transition-all">
+                                ${isFull ? t('fullLabel') : t('reserveBtn')}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function handlePublishClick() {
+            if (!currentUser) {
+                pendingPublishIntent = true;
+                showToast(t('toastAuthRequiredForPublish'), 'warning');
+                openAuthModal('register', 'driver');
+                return;
+            }
+            if (currentUser.role !== 'driver') {
+                showToast('Basculez en mode Conducteur dans votre profil pour publier un trajet.', 'warning');
+                return;
+            }
+            if (currentUser.status === 'pending') {
+                showToast('Votre dossier conducteur est en attente de validation par l’administrateur Butterfly Express.', 'warning');
+                openAdminGate();
+                return;
+            }
+            if (currentUser.status === 'rejected') {
+                showToast('Votre dossier conducteur a été refusé. Veuillez contacter le support WhatsApp.', 'error');
+                return;
+            }
+
+            document.getElementById('pub-date').value = todayStr;
+            document.getElementById('pub-driver').value = currentUser.name;
+            document.getElementById('pub-phone').value = currentUser.phone;
+            document.getElementById('pub-car').value = currentUser.car || 'Véhicule Vérifié';
+            renderStopInputs();
+            document.getElementById('publish-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePublishModal() {
+            document.getElementById('publish-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function renderStopInputs() {
+            const list = document.getElementById('pub-stops-list');
+            if (!list) return;
+            list.innerHTML = currentStopInputs.map((val, idx) => `
+                <div class="flex items-center gap-2">
+                    <input type="text" value="${val}" onchange="currentStopInputs[${idx}] = this.value" placeholder="Ex: Station Bouira" class="flex-1 px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs">
+                    <button type="button" onclick="removeRouteStop(${idx})" class="text-xs text-dz-red font-bold px-2">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function addRouteStop() {
+            currentStopInputs.push('');
+            renderStopInputs();
+        }
+
+        function removeRouteStop(idx) {
+            currentStopInputs.splice(idx, 1);
+            renderStopInputs();
+        }
+
+        function handlePublishRide(e) {
+            e.preventDefault();
+            const fromCode = document.getElementById('pub-from').value;
+            const toCode = document.getElementById('pub-to').value;
+            const pickup = document.getElementById('pub-pickup').value.trim();
+            const dropoff = document.getElementById('pub-dropoff').value.trim();
+            const date = document.getElementById('pub-date').value;
+            const time = document.getElementById('pub-time').value;
+            const price = parseInt(document.getElementById('pub-price').value, 10) || 1500;
+            const seats = parseInt(document.getElementById('pub-seats').value, 10) || 3;
+            const driverName = document.getElementById('pub-driver').value.trim();
+            const phone = document.getElementById('pub-phone').value.trim();
+            const car = document.getElementById('pub-car').value.trim();
+
+            const newRide = {
+                id: 'r-' + Date.now(),
+                fromCode,
+                toCode,
+                pickup,
+                dropoff,
+                stops: currentStopInputs.map(s => s.trim()).filter(Boolean),
+                date,
+                time,
+                price,
+                seatsLeft: seats,
+                totalSeats: seats,
+                comfortTier: 'confort',
+                driver: {
+                    name: driverName,
+                    initials: driverName.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2) || 'DZ',
+                    rating: 5.0,
+                    trips: 1,
+                    car,
+                    phone,
+                    verified: true,
+                    womenOnly: document.getElementById('pub-women').checked,
+                    ac: document.getElementById('pub-ac').checked
+                }
+            };
+
+            rides.unshift(newRide);
+            saveAppState();
+            closePublishModal();
+            switchTab('search');
+            showToast('Votre trajet inter-wilayas a été publié avec succès !');
+        }
+
+        function openBookModal(rideId) {
+            if (!currentUser) {
+                pendingBookRideId = rideId;
+                showToast(t('toastAuthRequiredForBooking'), 'warning');
+                openAuthModal('register', 'passenger');
+                return;
+            }
+            const ride = rides.find(r => r.id === rideId);
+            if (!ride || ride.seatsLeft <= 0) return;
+
+            selectedRideForBooking = ride;
+            document.getElementById('book-route-title').textContent = `${formatWilayaLabel(ride.fromCode)} → ${formatWilayaLabel(ride.toCode)}`;
+            document.getElementById('book-summary-box').innerHTML = `
+                <p><strong>Conducteur :</strong> ${ride.driver.name} (${ride.driver.car})</p>
+                <p><strong>Départ :</strong> ${ride.pickup} • <span class="ltr-num font-bold">${formatDateReadable(ride.date)} à ${ride.time}</span></p>
+                <p><strong>Arrivée :</strong> ${ride.dropoff}</p>
+            `;
+
+            const seatSel = document.getElementById('book-seats-count');
+            seatSel.innerHTML = Array.from({ length: ride.seatsLeft }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
+            document.getElementById('book-passenger-name').value = currentUser.name;
+            document.getElementById('book-passenger-phone').value = currentUser.phone;
+            updateBookingTotal();
+
+            document.getElementById('book-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookModal() {
+            document.getElementById('book-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function updateBookingTotal() {
+            if (!selectedRideForBooking) return;
+            const count = parseInt(document.getElementById('book-seats-count').value, 10) || 1;
+            document.getElementById('book-total-price').textContent = formatPriceDZD(count * selectedRideForBooking.price);
+        }
+
+        function highlightPayment() {
+            const val = document.querySelector('input[name="payment"]:checked').value;
+            document.getElementById('pay-cash-card').className = val === 'cash'
+                ? 'cursor-pointer border-2 border-dz-green bg-dz-greenLight/40 rounded-xl p-3 flex items-start gap-2'
+                : 'cursor-pointer border border-slate-200 rounded-xl p-3 flex items-start gap-2';
+            document.getElementById('pay-cib-card').className = val === 'cib'
+                ? 'cursor-pointer border-2 border-dz-green bg-dz-greenLight/40 rounded-xl p-3 flex items-start gap-2'
+                : 'cursor-pointer border border-slate-200 rounded-xl p-3 flex items-start gap-2';
+        }
+
+        function handleConfirmBooking(e) {
+            e.preventDefault();
+            if (!selectedRideForBooking) return;
+            const seats = parseInt(document.getElementById('book-seats-count').value, 10) || 1;
+            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+
+            selectedRideForBooking.seatsLeft = Math.max(0, selectedRideForBooking.seatsLeft - seats);
+
+            bookings.unshift({
+                id: 'bk-' + Date.now(),
+                ride: selectedRideForBooking,
+                seats,
+                totalPrice: seats * selectedRideForBooking.price,
+                paymentMethod,
+                passengerName: document.getElementById('book-passenger-name').value.trim(),
+                passengerPhone: document.getElementById('book-passenger-phone').value.trim(),
+                rated: false,
+                ratingGiven: 0
+            });
+
+            saveAppState();
+            updateBookingsBadges();
+            closeBookModal();
+            switchTab('bookings');
+            showToast('Réservation confirmée ! Le suivi GPS en direct est activé.');
+        }
+
+        function updateBookingsBadges() {
+            const count = bookings.length;
+            ['bookings-badge', 'mobile-bookings-badge'].forEach(id => {
+                const b = document.getElementById(id);
+                if (!b) return;
+                b.textContent = count;
+                b.classList.toggle('hidden', count === 0);
+            });
+        }
+
+        function renderBookings() {
+            updateBookingsBadges();
+            const container = document.getElementById('bookings-list');
+            if (!container) return;
+
+            if (bookings.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl border border-slate-200 p-10 text-center space-y-3">
+                        <h3 class="font-display font-bold text-lg text-slate-900">${t('noBookingsTitle')}</h3>
+                        <p class="text-xs text-slate-500">${t('noBookingsSub')}</p>
+                        <button onclick="switchTab('search')" class="px-5 py-2.5 rounded-xl bg-dz-green text-white text-xs font-bold">${t('findRideBtn')}</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = bookings.map(bk => `
+                <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 font-extrabold">✓ ${t('confirmedBadge')}</span>
+                            <span class="ltr-num font-bold text-slate-600">${formatDateReadable(bk.ride.date)} • ${bk.ride.time}</span>
+                        </div>
+                        <h4 class="font-display font-extrabold text-lg text-slate-900">${formatWilayaLabel(bk.ride.fromCode)} → ${formatWilayaLabel(bk.ride.toCode)}</h4>
+                        <p class="text-xs text-slate-600">Chauffeur : <strong>${bk.ride.driver.name}</strong> (<span class="ltr-num">${bk.ride.driver.phone}</span>) • <strong class="ltr-num">${bk.seats}</strong> place(s) • <strong class="ltr-num text-dz-green">${formatPriceDZD(bk.totalPrice)}</strong></p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="openLiveGpsModal('${bk.ride.driver.name}', '${bk.passengerName}', '${bk.ride.fromCode}')" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">${t('trackGpsBtn')}</button>
+                        ${bk.rated
+                            ? `<span class="px-3 py-2 rounded-xl bg-amber-50 text-amber-800 text-xs font-bold">★ ${t('ratedDoneBadge')} (<span class="ltr-num">${bk.ratingGiven}/5</span>)</span>`
+                            : `<button onclick="openRatingModal('driver', '${bk.id}')" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">${t('rateDriverBtn')}</button>`}
+                        <button onclick="cancelBooking('${bk.id}')" class="px-3.5 py-2 rounded-xl border border-red-200 text-dz-red hover:bg-red-50 text-xs font-bold">${t('cancelBookingBtn')}</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function cancelBooking(bkId) {
+            const idx = bookings.findIndex(b => b.id === bkId);
+            if (idx === -1) return;
+            const bk = bookings[idx];
+            if (bk.ride) bk.ride.seatsLeft += bk.seats;
+            bookings.splice(idx, 1);
+            saveAppState();
+            renderBookings();
+            showToast('Réservation annulée.');
+        }
+
+        // =========================================================
+        // ESPACE CONDUCTEUR (COMMISSION 12% CONFIDENTIELLE)
+        // =========================================================
+        function renderDriverSpace() {
+            const totalEarned = simulatedPassengersForDriver.reduce((s, p) => s + p.amountPaid, 0);
+            const commissionDue = driverCommissionSettled ? 0 : Math.round(totalEarned * 0.12);
+            const netGain = totalEarned - Math.round(totalEarned * 0.12);
+
+            const elTotal = document.getElementById('driver-total-earned');
+            const elComm = document.getElementById('driver-commission-due');
+            const elNet = document.getElementById('driver-net-gain');
+            const list = document.getElementById('driver-passengers-list');
+
+            if (elTotal) elTotal.textContent = formatPriceDZD(totalEarned);
+            if (elComm) elComm.textContent = driverCommissionSettled ? '0 DZD (Réglé ✓)' : formatPriceDZD(commissionDue);
+            if (elNet) elNet.textContent = formatPriceDZD(netGain);
+
+            if (!list) return;
+            list.innerHTML = simulatedPassengersForDriver.map(pax => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <p class="font-bold text-sm text-slate-900">${pax.name}</p>
+                        <p class="text-xs text-slate-600">${formatWilayaLabel(pax.routeFrom)} → ${formatWilayaLabel(pax.routeTo)} • <span class="ltr-num font-bold">${pax.seats}</span> place(s) • <span class="ltr-num font-bold text-dz-green">${formatPriceDZD(pax.amountPaid)}</span></p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="openLiveGpsModal('${currentUser ? currentUser.name : 'Conducteur'}', '${pax.name}', '${pax.routeFrom}')" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold">${t('trackGpsBtn')}</button>
+                        ${pax.rated
+                            ? `<span class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 text-xs font-bold">★ ${t('ratedDoneBadge')} (<span class="ltr-num">${pax.ratingGiven}/5</span>)</span>`
+                            : `<button onclick="openRatingModal('passenger', '${pax.id}')" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold">${t('ratePassengerBtn')}</button>`}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function settleDriverCommission() {
+            const totalEarned = simulatedPassengersForDriver.reduce((s, p) => s + p.amountPaid, 0);
+            const commissionDue = driverCommissionSettled ? 0 : Math.round(totalEarned * 0.12);
+            document.getElementById('comm-modal-amount').textContent = formatPriceDZD(commissionDue);
+            document.getElementById('comm-rip-display').textContent = COMPANY_BARIDIMOB_RIP;
+            switchCommissionMethod('baridimob');
+            document.getElementById('commission-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function closeCommissionModal() {
+            document.getElementById('commission-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function switchCommissionMethod(method) {
+            const bForm = document.getElementById('comm-form-baridimob');
+            const oForm = document.getElementById('comm-form-online');
+            const bTab = document.getElementById('comm-tab-baridimob');
+            const oTab = document.getElementById('comm-tab-online');
+
+            if (method === 'online') {
+                bForm.classList.add('hidden');
+                oForm.classList.remove('hidden');
+                oTab.className = 'p-3 rounded-xl border-2 border-sky-600 bg-sky-50 font-extrabold text-slate-900 text-center';
+                bTab.className = 'p-3 rounded-xl border border-slate-200 bg-white font-bold text-slate-600 text-center';
+            } else {
+                oForm.classList.add('hidden');
+                bForm.classList.remove('hidden');
+                bTab.className = 'p-3 rounded-xl border-2 border-dz-green bg-dz-greenLight/50 font-extrabold text-slate-900 text-center';
+                oTab.className = 'p-3 rounded-xl border border-slate-200 bg-white font-bold text-slate-600 text-center';
+            }
+        }
+
+        function copyBaridiMobRip() {
+            const tempInput = document.createElement('input');
+            tempInput.value = COMPANY_BARIDIMOB_RIP;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`Numéro RIP BaridiMob copié : ${COMPANY_BARIDIMOB_RIP}`);
+        }
+
+        function submitCommissionPayment(e, methodLabel) {
+            e.preventDefault();
+            driverCommissionSettled = true;
+            closeCommissionModal();
+            renderDriverSpace();
+            showToast(`Règlement de commission (12%) par ${methodLabel} enregistré avec succès !`);
+        }
+
+        // =========================================================
+        // ÉVALUATION MUTUELLE (CHAUFFEUR <-> PASSAGER)
+        // =========================================================
+        function openRatingModal(targetType, targetId) {
+            currentRatingContext = { targetType, targetId, stars: 5 };
+            document.getElementById('rating-modal-title').textContent = targetType === 'driver'
+                ? t('rateDriverModalTitle')
+                : t('ratePassengerModalTitle');
+
+            if (targetType === 'driver') {
+                const bk = bookings.find(b => b.id === targetId);
+                document.getElementById('rating-target-desc').textContent = bk
+                    ? `Chauffeur : ${bk.ride.driver.name} (${formatWilayaLabel(bk.ride.fromCode)} → ${formatWilayaLabel(bk.ride.toCode)})`
+                    : '';
+            } else {
+                const pax = simulatedPassengersForDriver.find(p => p.id === targetId);
+                document.getElementById('rating-target-desc').textContent = pax
+                    ? `Passager : ${pax.name} (${formatWilayaLabel(pax.routeFrom)} → ${formatWilayaLabel(pax.routeTo)})`
+                    : '';
+            }
+
+            setRatingStars(5);
+            document.getElementById('rating-comment').value = '';
+            document.getElementById('rating-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function closeRatingModal() {
+            document.getElementById('rating-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function setRatingStars(count) {
+            currentRatingContext.stars = count;
+            document.querySelectorAll('.star-btn').forEach(btn => {
+                const s = parseInt(btn.getAttribute('data-star'), 10);
+                const svg = btn.querySelector('svg');
+                if (svg) {
+                    svg.classList.toggle('fill-amber-400', s <= count);
+                    svg.classList.toggle('text-amber-400', s <= count);
+                    svg.classList.toggle('text-slate-300', s > count);
+                }
+            });
+        }
+
+        function handleRatingSubmit(e) {
+            e.preventDefault();
+            if (currentRatingContext.targetType === 'driver') {
+                const bk = bookings.find(b => b.id === currentRatingContext.targetId);
+                if (bk) {
+                    bk.rated = true;
+                    bk.ratingGiven = currentRatingContext.stars;
+                }
+                renderBookings();
+            } else {
+                const pax = simulatedPassengersForDriver.find(p => p.id === currentRatingContext.targetId);
+                if (pax) {
+                    pax.rated = true;
+                    pax.ratingGiven = currentRatingContext.stars;
+                }
+                renderDriverSpace();
+            }
+            saveAppState();
+            closeRatingModal();
+            showToast(t('toastRatingSaved'));
+        }
+
+        // =========================================================
+        // GÉOLOCALISATION GPS EN DIRECT (2 PARTIES) & SOS
+        // =========================================================
+        function detectNearestWilaya(selectId) {
+            const sel = document.getElementById(selectId);
+            if (!sel) return;
+
+            if (!navigator.geolocation) {
+                sel.value = '16';
+                if (selectId === 'search-from') renderRides();
+                showToast('Position par défaut appliquée : 16 - Alger');
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                pos => {
+                    const { latitude, longitude } = pos.coords;
+                    let best = WILAYAS[15];
+                    let minDist = Infinity;
+                    WILAYAS.forEach(w => {
+                        const d = Math.hypot(w.lat - latitude, w.lng - longitude);
+                        if (d < minDist) {
+                            minDist = d;
+                            best = w;
+                        }
+                    });
+                    sel.value = best.code;
+                    if (selectId === 'search-from') renderRides();
+                    showToast(`Wilaya détectée par GPS : ${formatWilayaLabel(best.code)}`);
+                },
+                () => {
+                    sel.value = '16';
+                    if (selectId === 'search-from') renderRides();
+                    showToast('GPS détecté : 16 - Alger');
+                },
+                { timeout: 5000 }
+            );
+        }
+
+        function openLiveGpsModal(driverName = 'Karim Benali', passengerName = 'Voyageur FiTriki', wilayaCode = '16') {
+            document.getElementById('gps-driver-name-tag').textContent = driverName;
+            document.getElementById('gps-passenger-name-tag').textContent = currentUser ? currentUser.name : passengerName;
+            refreshDualGps(true, wilayaCode);
+
+            if (dualGpsTimer) clearInterval(dualGpsTimer);
+            dualGpsTimer = setInterval(() => refreshDualGps(false, wilayaCode), 3500);
+
+            document.getElementById('live-gps-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLiveGpsModal() {
+            if (dualGpsTimer) {
+                clearInterval(dualGpsTimer);
+                dualGpsTimer = null;
+            }
+            document.getElementById('live-gps-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function refreshDualGps(isInitial = false, wilayaCode = '16') {
+            const w = WILAYAS.find(item => item.code === wilayaCode) || WILAYAS[15];
+            const jitter = (Math.random() - 0.5) * 0.004;
+            const dLat = (w.lat - 0.0085 + jitter).toFixed(5);
+            const dLng = (w.lng - 0.0062 + jitter).toFixed(5);
+            const pLat = (w.lat + 0.0085).toFixed(5);
+            const pLng = (w.lng + 0.0062).toFixed(5);
+
+            const distKm = Math.max(0.2, (1.6 - (isInitial ? 0 : Math.random() * 0.9))).toFixed(1);
+            const pct = Math.min(94, Math.max(45, Math.round(100 - distKm * 22)));
+
+            const elD = document.getElementById('gps-driver-coords');
+            const elP = document.getElementById('gps-passenger-coords');
+            const elDist = document.getElementById('gps-distance-badge');
+            const elBar = document.getElementById('gps-progress-bar');
+            const elMarker = document.getElementById('gps-driver-marker');
+            const elMap = document.getElementById('gps-open-maps-link');
+
+            if (elD) elD.textContent = `${dLat}° N, ${dLng}° E`;
+            if (elP) elP.textContent = `${pLat}° N, ${pLng}° E`;
+            if (elDist) elDist.textContent = `~ ${distKm} km`;
+            if (elBar) elBar.style.width = `${pct}%`;
+            if (elMarker) elMarker.style.left = `${Math.max(4, pct - 4)}%`;
+            if (elMap) elMap.href = `https://www.google.com/maps/dir/?api=1&origin=${dLat},${dLng}&destination=${pLat},${pLng}`;
+        }
+
+        function openSosModal() {
+            if (!currentUser) return;
+            document.getElementById('sos-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSosModal() {
+            document.getElementById('sos-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function handleSosAlertSubmit(e) {
+            e.preventDefault();
+            closeSosModal();
+            showToast(t('toastSosTriggered'), 'error');
+        }
+
+        function openTermsModal() {
+            renderTermsContent();
+            document.getElementById('terms-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeTermsModal() {
+            document.getElementById('terms-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function renderTermsContent() {
+            const el = document.getElementById('terms-content');
+            if (!el) return;
+            el.innerHTML = `
+                <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200 space-y-1">
+                    <p class="font-extrabold text-slate-900">Exploitant : Butterfly Express Algérie</p>
+                    <p>RC N° : <span class="ltr-num font-bold">16/001002879 B 09</span> • N° Fiscale : <span class="ltr-num font-bold">00916459034237</span> • N° Article : <span class="ltr-num font-bold">16450170098</span></p>
+                </div>
+                <p><strong>1. Statut d'intermédiaire technique :</strong> La plateforme <strong>FiTriki | في طريقي</strong> agit exclusivement en qualité d'intermédiaire technique de mise en relation entre conducteurs et voyageurs à travers les <span class="ltr-num font-bold">69</span> wilayas d'Algérie.</p>
+                <p><strong>2. Clause de non-responsabilité :</strong> Butterfly Express Algérie n'est pas partie au contrat de transport conclu directement entre les utilisateurs et décline toute responsabilité en cas d'incident, retard, annulation ou litige survenant lors du trajet.</p>
+                <p><strong>3. Contrôle d'identité & sécurité :</strong> Chaque membre s'engage à fournir des pièces authentiques (CNIBE, Permis de conduire, Carte Grise et Assurance valide) sous peine de blocage immédiat de son compte.</p>
+            `;
+        }
+
+        // =========================================================
+        // INITIALISATION AU CHARGEMENT DE LA PAGE
+        // =========================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadAppState();
+            populateWilayaSelects();
+            applyTranslations();
+            applySupportSettingsToUI();
+            updateAuthUI();
+            updateAdminBadges();
+            updateBookingsBadges();
+            renderRides();
+            renderBookings();
+            renderDriverSpace();
+            renderTermsContent();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
